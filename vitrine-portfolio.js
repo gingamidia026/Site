@@ -177,7 +177,9 @@
     const total = itens.length;
     const reduzido = movimentoReduzido();
     const caixa = el('div', 'vitrine vitrine-portfolio');
-    caixa.append(el('p', 'rel-rotulo', `Portfólio · ${p.cliente}`));
+    // o rótulo troca com o cliente do trabalho na tela (item.cliente; sem ele, o cliente geral)
+    const rotulo = el('p', 'rel-rotulo', `Portfólio · ${p.cliente}`);
+    caixa.append(rotulo);
     if (!total) return caixa;
 
     const cena = el('div', 'port-cena');
@@ -251,6 +253,7 @@
       }
       if (tocar) tocarSlide(novo);
 
+      rotulo.textContent = `Portfólio · ${itens[i].cliente || p.cliente}`;
       legenda.textContent = `${itens[i].titulo} · ${tipoEmTexto(itens[i])}`;
       posicao.textContent = `${i + 1} de ${total}`;
       marcas.forEach((m, k) => { if (k === i) m.dataset.atual = ''; else delete m.dataset.atual; });

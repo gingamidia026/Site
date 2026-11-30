@@ -1,5 +1,6 @@
 // Dados da vitrine do início (os três selos do hero).
 // Material de clientes, publicado com autorização confirmada por Dominique em 25/11/2026.
+// Saborizze (fotos e vídeos do portfólio) acrescentada a pedido de Dominique em 30/11/2026.
 // Sem este arquivo, o site mostra as fotos de banco de sempre.
 // Números do Google Ads lidos em 25/11/2026 (conta da Sabrina, campanha
 // "[TRABALHISTA] [SEM REGISTRO]", todo o período). As semanas somam o total.
@@ -62,16 +63,26 @@ window.vitrineDados = {
   },
 
   portfolio: {
-    cliente: 'Nova América Veículos',
+    cliente: 'Nova América Veículos e Saborizze',
+    // cada item diz o cliente dele; a ordem alterna os dois clientes
     itens: [
-      { tipo: 'video', arquivo: 'video-kicks.mp4', capa: 'video-kicks.jpg', titulo: 'Nissan Kicks 2023', alt: 'Vídeo de anúncio do Nissan Kicks 2023 da Nova América Veículos' },
-      { tipo: 'video', arquivo: 'video-tracker.mp4', capa: 'video-tracker.jpg', titulo: 'Chevrolet Tracker Premier', alt: 'Vídeo de anúncio do Chevrolet Tracker Premier da Nova América Veículos' },
-      { tipo: 'video', arquivo: 'video-argo.mp4', capa: 'video-argo.jpg', titulo: 'Fiat Argo Drive 2024', alt: 'Vídeo de anúncio do Fiat Argo Drive 2024 da Nova América Veículos' },
-      { tipo: 'video', arquivo: 'video-civic.mp4', capa: 'video-civic.jpg', titulo: 'Honda Civic LXR', alt: 'Vídeo de anúncio do Honda Civic LXR da Nova América Veículos' },
-      { tipo: 'foto', arquivo: 'foto-c3-frente.webp', titulo: 'Citroën C3, frente', alt: 'Citroën C3 branco fotografado de frente no pátio da loja' },
-      { tipo: 'foto', arquivo: 'foto-c3-lateral.webp', titulo: 'Citroën C3, lateral', alt: 'Citroën C3 branco fotografado de lado' },
-      { tipo: 'foto', arquivo: 'foto-c3-interior.webp', titulo: 'Citroën C3, interior', alt: 'Painel e bancos dianteiros do Citroën C3' },
-      { tipo: 'foto', arquivo: 'foto-c3-farol.webp', titulo: 'Citroën C3, farol', alt: 'Detalhe do farol do Citroën C3' }
+      { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-kicks.mp4', capa: 'video-kicks.jpg', titulo: 'Nissan Kicks 2023', alt: 'Vídeo de anúncio do Nissan Kicks 2023 da Nova América Veículos' },
+      { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-processo.mp4', capa: 'video-saborizze-processo.jpg', titulo: 'Dos ingredientes à selagem', alt: 'Vídeo da Saborizze em três partes: ingredientes frescos, forno combinado e selagem das marmitas' },
+      { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-tracker.mp4', capa: 'video-tracker.jpg', titulo: 'Chevrolet Tracker Premier', alt: 'Vídeo de anúncio do Chevrolet Tracker Premier da Nova América Veículos' },
+      { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-mesa.mp4', capa: 'video-saborizze-mesa.jpg', titulo: 'Pratos na mesa posta', alt: 'Câmera passando pela mesa posta com frango, arroz e um gratinado, cercados de legumes' },
+      { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-argo.mp4', capa: 'video-argo.jpg', titulo: 'Fiat Argo Drive 2024', alt: 'Vídeo de anúncio do Fiat Argo Drive 2024 da Nova América Veículos' },
+      { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-molho.mp4', capa: 'video-saborizze-molho.jpg', titulo: 'Molho sobre o nhoque', alt: 'Concha despejando molho de carne sobre o nhoque na marmita, em cima da balança' },
+      { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-civic.mp4', capa: 'video-civic.jpg', titulo: 'Honda Civic LXR', alt: 'Vídeo de anúncio do Honda Civic LXR da Nova América Veículos' },
+      { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-queijo.mp4', capa: 'video-saborizze-queijo.jpg', titulo: 'Queijo por cima', alt: 'Mão com luva espalhando queijo ralado sobre a marmita' },
+      { tipo: 'foto', cliente: 'Nova América Veículos', arquivo: 'foto-c3-frente.webp', titulo: 'Citroën C3, frente', alt: 'Citroën C3 branco fotografado de frente no pátio da loja' },
+      { tipo: 'foto', cliente: 'Saborizze', arquivo: 'foto-saborizze-frango.webp', titulo: 'Frango com arroz e legumes', alt: 'Coxa de frango assada com arroz amarelo e legumes em cubos, num prato branco' },
+      { tipo: 'foto', cliente: 'Nova América Veículos', arquivo: 'foto-c3-lateral.webp', titulo: 'Citroën C3, lateral', alt: 'Citroën C3 branco fotografado de lado' },
+      { tipo: 'foto', cliente: 'Saborizze', arquivo: 'foto-saborizze-abobrinha.webp', titulo: 'Rolinhos de abobrinha', alt: 'Rolinhos de abobrinha gratinados com molho de tomate e queijo' },
+      { tipo: 'foto', cliente: 'Nova América Veículos', arquivo: 'foto-c3-interior.webp', titulo: 'Citroën C3, interior', alt: 'Painel e bancos dianteiros do Citroën C3' },
+      { tipo: 'foto', cliente: 'Saborizze', arquivo: 'foto-saborizze-macarrao.webp', titulo: 'Macarrão ao molho', alt: 'Macarrão ao molho de tomate com queijo ralado e salsinha' },
+      { tipo: 'foto', cliente: 'Nova América Veículos', arquivo: 'foto-c3-farol.webp', titulo: 'Citroën C3, farol', alt: 'Detalhe do farol do Citroën C3' },
+      { tipo: 'foto', cliente: 'Saborizze', arquivo: 'foto-saborizze-lasanha.webp', titulo: 'Lasanha', alt: 'Fatia de lasanha gratinada com folhas de manjericão' },
+      { tipo: 'foto', cliente: 'Saborizze', arquivo: 'foto-saborizze-producao.webp', titulo: 'Marmitas na produção', alt: 'Marmita com queijo e salsinha na frente de várias outras na bancada da cozinha' }
     ]
   },
 
@@ -83,5 +94,5 @@ window.vitrineDados = {
     alt: 'Início do site da advogada Sabrina Conrado, com a chamada "Advogada previdenciária em Matão/SP" e a foto dela'
   },
 
-  origem: '01: campanha trabalhista da Advogada Sabrina Conrado no Google Ads, a que mais investiu (2025). 02: vídeos e fotos que a Ginga fez para os anúncios da Nova América Veículos em 2026, com os preços da época. 03: site da Advogada Sabrina, que a Ginga refez em novembro de 2026.'
+  origem: '01: anúncios da Advogada Sabrina Conrado. 02: fotos e vídeos da Nova América Veículos e da Saborizze. 03: site da Advogada Sabrina Conrado.'
 };
