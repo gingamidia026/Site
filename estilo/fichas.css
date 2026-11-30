@@ -1,0 +1,318 @@
+/* Fichas da equipe (cartões-selo) · Ginga Mídia
+   Comum ao início (index.html) e às landing pages (estetica/ e odonto/).
+   A Ana vem primeiro: tem mais trabalho visual para mostrar (pedido de Dominique, 30/11/2026).
+   Depende de cores.css e fontes.css. */
+
+.fichas-equipe { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
+.equipe-juntas { margin-top: 28px; max-width: var(--leitura); font-size: var(--t-texto); }
+
+/* a ficha é um cartão-selo: papel picotado em volta, faixa de cor com o nome, foto sobre ondas,
+   coluna lateral, rodapé com região, código de barras e número (identidade do cartão, só em Archivo) */
+.ficha {
+    --cor: var(--campo-laranja);
+    --sobre-cor: var(--sobre-campo-laranja);
+    --borda: 3px solid var(--cor-texto);
+    --furo: 9px;
+    --papel: var(--cor-papel);
+    padding: calc(var(--furo) * 2 + 8px);
+    background:
+        radial-gradient(var(--furo), #0000 98%, var(--papel)) round
+            calc(var(--furo) * -1.5) calc(var(--furo) * -1.5) / calc(var(--furo) * 3) calc(var(--furo) * 3),
+        linear-gradient(var(--papel) 0 0) no-repeat 50% / calc(100% - var(--furo) * 3) calc(100% - var(--furo) * 3);
+    filter: drop-shadow(0 1px 1px rgba(29, 35, 59, .25)) drop-shadow(0 14px 22px rgba(29, 35, 59, .14));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.ficha-vermelho { --cor: var(--campo-vermelho); --sobre-cor: var(--sobre-campo-vermelho); }
+
+.ficha-rotulo,
+.ficha-tag,
+.ficha-faixa,
+.ficha-regiao,
+.ficha-numero {
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-weight: 600;
+}
+
+/* cabeçalho: etiqueta, nome na faixa colorida e medalha redonda */
+.ficha-topo {
+    position: relative;
+    background-color: var(--cor);
+    border: var(--borda);
+    border-radius: var(--raio-pequeno);
+    padding: 28px 70px 14px 16px;
+    margin-top: 14px;
+}
+.ficha-tag {
+    position: absolute;
+    top: -16px; left: 18px;
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
+    font-size: var(--t-rotulo);
+    padding: 4px 18px;
+    border-radius: var(--raio-pequeno) var(--raio-pequeno) 0 0;
+}
+.ficha-nome {
+    font-size: clamp(2rem, 1.4rem + 3.4vw, 3.5rem);
+    color: var(--sobre-cor);
+    letter-spacing: .02em;
+    overflow-wrap: anywhere;
+}
+.ficha-medalha {
+    position: absolute;
+    right: -14px; top: 50%;
+    transform: translateY(-50%);
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background-color: var(--cor-fundo);
+    border: var(--borda);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+.ficha-medalha img { width: auto; height: 86%; }
+/* a onça inteira, sentada, é mais alta que larga: entra pela altura do círculo */
+
+.ficha-faixa {
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
+    font-size: var(--t-rotulo);
+    padding: 7px 14px;
+    border-radius: 4px;
+    text-align: center;
+    max-width: none;
+}
+.ficha-titulo {
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+    color: var(--cor-texto);
+}
+
+/* corpo: foto grande sobre ondas + coluna lateral */
+.ficha-corpo {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+.ficha-foto {
+    min-height: 340px;
+    border: var(--borda);
+    border-radius: 0;
+    background: var(--cor-fundo) url("../Imagens/Ondas.svg") center / cover;
+    color: var(--cor-fundo);
+    display: grid;
+    place-items: end center;
+    overflow: hidden;
+}
+.ficha-foto > span {
+    margin-bottom: 40%;
+    align-self: center;
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
+    font-family: var(--fonte-titulo);
+    font-stretch: 62.5%;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 1.375rem;
+    padding: 10px 18px;
+    border: var(--borda);
+    border-radius: 0;
+}
+.ficha-foto img { width: 85%; height: auto; max-height: 100%; object-fit: contain; object-position: bottom; }
+
+.ficha-lado {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 12px;
+    padding-top: 12px;
+}
+.ficha-mini,
+.ficha-tipo {
+    position: relative;
+    border: var(--borda);
+    border-radius: 4px;
+    padding: 6px;
+    background-color: var(--cor-fundo);
+}
+.ficha-rotulo {
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 4px);
+    text-align: center;
+    line-height: 1.2;
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
+    font-size: var(--t-rotulo);
+    letter-spacing: .02em;
+    text-transform: none;
+    padding: 2px 10px;
+    border-radius: 4px;
+    z-index: 1;
+}
+.ficha-mini-img {
+    aspect-ratio: 4 / 3;
+    height: 100%;
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
+    display: grid;
+    place-items: center;
+    font-family: var(--fonte-titulo);
+    font-stretch: 62.5%;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 1.125rem;
+    border-radius: 0;
+    overflow: hidden;
+}
+.ficha-mini-img img { width: 100%; height: 100%; object-fit: cover; }
+.ficha-tipo {
+    background-color: var(--cor);
+    color: var(--sobre-cor);
+    display: grid;
+    place-items: center;
+}
+.ficha-tipo svg { width: 58px; height: 58px; }
+
+.ficha-texto { font-size: var(--t-texto); }
+
+/* rodapé: região, marca, código de barras e número */
+.ficha-rodape {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.ficha-regiao {
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
+    font-size: var(--t-rotulo);
+    padding: 6px 14px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.ficha-marca {
+    border: 2px solid var(--cor-texto);
+    border-radius: 4px;
+    padding: 2px 10px;
+    font-family: var(--fonte-titulo);
+    font-stretch: 62.5%;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    text-align: center;
+    display: none;
+}
+.ficha-marca small { display: block; font-size: .5625rem; letter-spacing: .3em; }
+.ficha-codigo {
+    flex: 1;
+    height: 30px;
+    background: repeating-linear-gradient(90deg,
+        var(--cor-texto) 0 3px, transparent 3px 6px,
+        var(--cor-texto) 6px 7px, transparent 7px 10px,
+        var(--cor-texto) 10px 14px, transparent 14px 16px);
+}
+.ficha-numero {
+    border: 2px solid var(--cor-texto);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: var(--t-rotulo);
+    letter-spacing: .06em;
+}
+
+@media (min-width: 768px) {
+    .ficha { gap: 16px; }
+    .ficha-topo { padding: 34px 150px 20px 28px; }
+    .ficha-medalha { width: 140px; height: 140px; right: -20px; }
+    .ficha-faixa { font-size: var(--t-texto); }
+    .ficha-corpo { grid-template-columns: 1fr 230px; gap: 22px; }
+    .ficha-mini-img { aspect-ratio: 16 / 10; }
+    .ficha-foto { min-height: 0; }
+    .ficha-lado { grid-template-columns: 1fr; gap: 24px; }
+    .ficha-tipo { min-height: 110px; }
+    /* segunda ficha espelhada: coluna lateral à esquerda */
+    .ficha:nth-child(even) .ficha-corpo { grid-template-columns: 230px 1fr; }
+    .ficha:nth-child(even) .ficha-lado { order: -1; }
+    .ficha-marca { display: block; }
+    .ficha-texto { max-width: 760px; }
+}
+
+/* ---------- trabalhos reais dentro da ficha ---------- */
+/* foto grande: um trabalho vertical (vídeo ou tela de celular) em pé sobre as ondas */
+.ficha-foto { position: relative; padding: 22px 0 0; }
+.ficha-foto :is(img, video).ficha-trabalho {
+    width: auto;
+    height: 100%;
+    max-height: 520px;
+    max-width: 78%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border: var(--borda);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    background-color: var(--cor-texto);
+    display: block;
+}
+.ficha-foto .ficha-trabalho-celular { aspect-ratio: 390 / 760; object-position: top; }
+.ficha-legenda {
+    position: absolute;
+    left: 10px; top: 10px;
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
+    font-size: var(--t-rotulo);
+    font-weight: 600;
+    line-height: 1.25;
+    padding: 4px 10px;
+    border-radius: 4px;
+    max-width: calc(100% - 20px);
+}
+.ficha-mini-img :is(img, video) { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* anúncio: barras do investimento semanal e o total da campanha */
+.ficha-grafico {
+    width: 100%; height: 100%;
+    background-color: var(--cor-papel);
+    color: var(--cor-texto);
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 4px;
+    padding: 8px 8px 6px;
+    text-transform: none;
+    font-family: inherit;
+    font-stretch: 100%;
+}
+.ficha-grafico svg { width: 100%; height: 100%; min-height: 0; }
+.ficha-grafico rect { fill: var(--cor); }
+.ficha-grafico line { stroke: var(--cor-texto); stroke-width: 1.5; }
+.ficha-numeros {
+    margin: 0;
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
+}
+.ficha-numeros strong {
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-stretch: 62.5%;
+    font-weight: 900;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+/* medição: um número grande sobre o papel */
+.ficha-medida {
+    width: 100%; height: 100%;
+    background-color: var(--cor-papel);
+    color: var(--cor-texto);
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: 6px;
+    text-transform: none;
+}
+.ficha-medida .ficha-numeros strong { font-size: 2rem; }
+
+@media (min-width: 768px) {
+    .ficha-foto { min-height: 420px; }
+}
