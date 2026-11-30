@@ -1334,3 +1334,9 @@ body.modal-aberto { overflow: hidden; }
     transform-origin: top left;
     transition: none;
 }
+
+/* ficha: lista completa do que cada pessoa faz (aparece no Ver mais) */
+.ficha-lista-titulo { font-size: var(--t-texto); font-weight: 700; margin: 0; }
+.ficha-lista { margin: 0; padding-left: 1.2em; columns: 2 220px; column-gap: 28px; }
+.ficha-lista li { margin-bottom: 6px; break-inside: avoid; }
+.equipe-juntas { margin-top: 28px; max-width: var(--leitura); font-size: var(--t-texto); }
