@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://ginga-medicao-caixa.ginga-midia.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -51,13 +51,12 @@
         <h2>Que dados recebemos e para quê</h2>
         <ul class="priv-lista">
             <li><strong>Orçamento pelo formulário ou pelo WhatsApp.</strong> Nome, o que você procura e a mensagem que escrever. O formulário não envia nada para um servidor nosso: ele monta a mensagem e abre o WhatsApp no seu aparelho, e só chega até nós se você tocar em enviar. Ao conversar, também recebemos o seu número de telefone e o que você escrever. Usamos para responder e preparar a proposta que você pediu. Base legal: procedimentos preliminares a um contrato, a pedido seu (LGPD, art. 7º, V). Se a mensagem vier de um anúncio ou de uma página específica, ela leva o nome da página e um código, para sabermos de onde veio a conversa.</li>
-            <li><strong>Visitas e cliques, de forma anônima.</strong> Contamos quantas pessoas visitam o site e em quais botões e páginas clicam, para saber o que melhorar. Essa contagem não pede nome, e-mail nem telefone e não identifica você. Base legal: legítimo interesse de melhorar o site (LGPD, art. 7º, IX).</li>
+            <li><strong>Visitas e cliques, de forma anônima, só se você disser "Tudo bem" no aviso.</strong> Se você aceitar, o site avisa a nossa caixa de medição (um serviço da Cloudflare, no endereço ginga-medicao-caixa.ginga-midia.workers.dev) quando uma página abre, quando você toca num botão de WhatsApp, num telefone ou envia um formulário, e quando sai da página. Cada aviso leva só: o caminho da página (sem o que vem depois do "?"), se você chegou de fora ou navegou dentro do site, o domínio do site de onde veio, as etiquetas de campanha (utm_source, utm_medium e utm_campaign), se havia um código de anúncio do Google ou do Facebook na entrada (só "sim" ou "não"; o código não sai), o tipo de tela (celular, tablet ou computador), o tempo com a aba aberta e até onde você rolou a página. Não gravamos cookie, não gravamos nada no seu aparelho para isso, não guardamos o seu IP e não ligamos uma página à outra: cada página aberta recebe um código aleatório novo. Se o seu navegador avisar "Não rastrear" ou o Global Privacy Control, nada é enviado. Se você recusar, nada é enviado. Base legal: o seu consentimento (LGPD, art. 7º, I), que você retira quando quiser no botão abaixo.</li>
         </ul>
-        <p class="pendente"><strong>Pendente:</strong> confirmar, quando o script de medição estiver pronto, exatamente o que ele guarda (por exemplo, se grava algum identificador no aparelho), onde fica guardado e por quanto tempo.</p>
-        <p>Não pedimos CPF, data de nascimento nem dado de pagamento neste site. Não vendemos dados e não usamos o seu cadastro para publicidade de terceiros.</p>
+                <p>Não pedimos CPF, data de nascimento nem dado de pagamento neste site. Não vendemos dados e não usamos o seu cadastro para publicidade de terceiros.</p>
 
         <h2>Cookies e armazenamento no aparelho</h2>
-        <p>O site não usa cookies de publicidade nem de perfil. Guardamos no seu aparelho só a escolha que você faz no aviso de privacidade, para não perguntar de novo. Você pode recusar a medição de visitas e cliques no aviso e mudar de ideia quando quiser:</p>
+        <p>O site não usa cookies de publicidade nem de perfil. Guardamos no seu aparelho só a escolha que você faz no aviso de privacidade, para não perguntar de novo. A medição anônima descrita acima não grava nada no seu aparelho. Você pode recusar a medição de visitas e cliques no aviso e mudar de ideia quando quiser:</p>
         <p><button type="button" class="priv-botao" data-abrir-aviso>Mudar a minha escolha</button></p>
 
         <h2>Com quem os dados passam</h2>
@@ -65,12 +64,13 @@
             <li><strong>WhatsApp (Meta):</strong> a conversa acontece no WhatsApp e segue a política dele.</li>
             <li><strong>Instagram (Meta):</strong> se você seguir ou escrever para o nosso perfil, vale a política do Instagram.</li>
             <li><strong>Site da advogada Sabrina Conrado:</strong> na vitrine do início, ao encostar no cartão do site dela, a página dela é carregada para você ver. Ela tem a política própria.</li>
+            <li><strong>Cloudflare (caixa de medição):</strong> só se você aceitar a medição, recebe os avisos anônimos descritos acima, que ficam guardados cifrados e são lidos por nós.</li>
             <li><strong>Hospedagem do site:</strong> o endereço de internet de quem visita pode ficar em registros técnicos da hospedagem, por segurança.</li>
         </ul>
         <p>Fora esses casos, só compartilhamos dados se a lei exigir.</p>
 
         <h2>Por quanto tempo guardamos</h2>
-        <p class="pendente"><strong>Pendente:</strong> a Ginga vai definir os prazos. Sugestão para decidir: conversas de quem não fechou, 12 meses; clientes, enquanto durar o contrato e o prazo legal; contagem anônima de visitas, o prazo do script de medição.</p>
+        <p class="pendente"><strong>Pendente:</strong> a Ginga vai definir os prazos. Sugestão para decidir: conversas de quem não fechou, 12 meses; clientes, enquanto durar o contrato e o prazo legal; contagem anônima de visitas, até 400 dias (na caixa de medição, os avisos ficam no máximo 30 dias até chegarem à nossa base).</p>
 
         <h2>Os seus direitos</h2>
         <p>Pela LGPD (art. 18), você pode pedir a qualquer momento: confirmação de que tratamos dados seus, acesso, correção, anonimização ou exclusão, informação sobre com quem compartilhamos, e a retirada de um consentimento. Peça pelos canais abaixo; respondemos pelo mesmo canal. Se achar que não resolvemos, você pode reclamar à Autoridade Nacional de Proteção de Dados (gov.br/anpd).</p>
@@ -96,5 +96,6 @@
     </footer>
 
     <script defer src="../cookies.js?v=20261130c"></script>
+    <script defer src="/coleta-ginga.js?v=20261130" data-cliente="ginga" data-consentimento="ginga" data-caixa="https://ginga-medicao-caixa.ginga-midia.workers.dev/coleta"></script>
 </body>
 </html>

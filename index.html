@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <!-- Dominique-Oliveira-ChatGPT🤖💚: política compatível com hospedagem estática. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IHLTdnD8oGKshq+WXdUoFhfKSiJfWaJ47r+x6YT166k='; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://www.advogadasabrina.com.br; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IHLTdnD8oGKshq+WXdUoFhfKSiJfWaJ47r+x6YT166k='; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://www.advogadasabrina.com.br; connect-src https://ginga-medicao-caixa.ginga-midia.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -614,5 +614,6 @@
     <script defer src="passos.js"></script>
     <script defer src="ficha-midia.js?v=20261130"></script>
     <script defer src="cookies.js?v=20261130c"></script>
+    <script defer src="/coleta-ginga.js?v=20261130" data-cliente="ginga" data-consentimento="ginga" data-caixa="https://ginga-medicao-caixa.ginga-midia.workers.dev/coleta"></script>
 </body>
 </html>
