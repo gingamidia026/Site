@@ -5,111 +5,73 @@
 // e, embaixo, a leitura dos números em texto para quem nunca viu um relatório de anúncio.
 (() => {
   const { el, reais, inteiro } = window.VitrineUtil;
-  const SVG = 'http://www.w3.org/2000/svg';
-  const reaisRedondo = (n) => 'R$\u00a0' + Math.round(n).toLocaleString('pt-BR');
-
-  // Investimento (R$) e cliques ficam na mesma régua: nesta campanha os dois variam entre 39 e 146,
-  // então a barra e a linha se comparam sem um segundo eixo. A folga de 14% dá lugar ao rótulo do ponto.
-  const teto = (r) => Math.max(...r.semanas.map(s => Math.max(s.custo, s.cliques))) * 1.14;
-
-  // linha dos cliques: um ponto no meio de cada coluna; o SVG estica junto com a caixa
-  const linhaCliques = (r, classe) => {
-    const topo = teto(r);
-    const svg = document.createElementNS(SVG, 'svg');
-    svg.setAttribute('class', classe);
-    svg.setAttribute('viewBox', '0 0 100 100');
-    svg.setAttribute('preserveAspectRatio', 'none');
-    svg.setAttribute('aria-hidden', 'true');
-    const linha = document.createElementNS(SVG, 'polyline');
-    linha.setAttribute('points', r.semanas.map((s, i) => `${((i + 0.5) / r.semanas.length) * 100},${100 - (s.cliques / topo) * 100}`).join(' '));
-    linha.setAttribute('vector-effect', 'non-scaling-stroke');
-    svg.append(linha);
-    return svg;
-  };
+  
+  // Gráfico seguindo as regras de gráfico da Ginga (30/11/2026): o título diz a conclusão, só o dado que importa
+  // (a última semana) tem cor, o resto fica em cinza, sem grade e sem legenda, e cada valor vem escrito na barra.
+  // A série é o custo de cada clique por semana (investimento da semana dividido pelos cliques da semana).
+  const cpcDe = (s) => s.custo / s.cliques;
+  const maiorCpc = (r) => Math.max(...r.semanas.map(cpcDe));
+  // quanto o clique ficou mais barato da primeira à última semana, em %
+  const quedaDoClique = (r) => Math.round((1 - cpcDe(r.semanas[r.semanas.length - 1]) / cpcDe(r.semanas[0])) * 100);
 
   const previaRelatorio = (r) => {
-    const topo = teto(r);
+    const topo = maiorCpc(r) * 1.4; // folga em cima para o rótulo do valor
+    const ultima = r.semanas.length - 1;
     const caixa = el('div', 'vitrine-previa previa-relatorio');
     caixa.setAttribute('role', 'img');
-    caixa.setAttribute('aria-label', `Relatório do anúncio: ${reais(r.total.custo)} investidos, ${inteiro(r.total.cliques)} cliques e ${inteiro(r.total.impressoes)} impressões em ${r.semanas.length} semanas`);
+    caixa.setAttribute('aria-label', `Relatório do anúncio: o clique ficou ${quedaDoClique(r)}% mais barato, de ${reais(cpcDe(r.semanas[0]))} para ${reais(cpcDe(r.semanas[ultima]))}. ${reais(r.total.custo)} investidos, ${inteiro(r.total.cliques)} cliques e ${inteiro(r.total.impressoes)} impressões em ${r.semanas.length} semanas, de ${r.periodo}.`);
     const cabeca = el('div', 'previa-rel-topo');
-    const valor = el('span', 'previa-rel-valor', reais(r.total.custo));
-    valor.append(el('small', '', ' investidos'));
-    cabeca.append(el('span', 'previa-rel-rotulo', 'Relatório · Google Ads'), valor);
+    cabeca.append(el('span', 'previa-rel-rotulo', 'Relatório · Google Ads'), el('span', 'previa-rel-valor', `O clique ficou ${quedaDoClique(r)}% mais barato`));
 
     const plano = el('div', 'previa-rel-plano');
-    r.semanas.forEach(s => {
+    r.semanas.forEach((s, i) => {
       const coluna = el('span', 'previa-rel-coluna');
-      const barra = el('span', 'previa-rel-barra');
-      barra.style.setProperty('--h', (s.custo / topo) * 100 + '%');
-      const ponto = el('span', 'previa-rel-ponto');
-      ponto.style.setProperty('--y', (s.cliques / topo) * 100 + '%');
-      coluna.append(barra, ponto);
+      const barra = el('span', 'previa-rel-barra' + (i === ultima ? ' destaque' : ''));
+      barra.style.setProperty('--h', (cpcDe(s) / topo) * 100 + '%');
+      // só a primeira e a última barra levam o valor: o resto é cinza e fica sem rótulo
+      if (i === 0 || i === ultima) barra.append(el('span', 'previa-rel-barra-valor', reais(cpcDe(s))));
+      coluna.append(barra);
       plano.append(coluna);
     });
-    plano.append(linhaCliques(r, 'previa-rel-linha'));
 
-    // rodapé só à esquerda: o canto de baixo à direita fica livre para o aviso "Clique aqui"
     const rodape = el('div', 'previa-rel-rodape');
     const cliques = el('span', 'previa-rel-cliques');
-    cliques.append(el('b', '', inteiro(r.total.cliques)), ' cliques');
-    const impressoes = el('span', '');
-    impressoes.append(el('b', '', inteiro(r.total.impressoes)), ' impressões');
-    rodape.append(cliques, impressoes);
+    cliques.append(el('b', '', inteiro(r.total.cliques)), ' cliques por ', el('b', '', reais(r.total.custo)));
+    rodape.append(cliques);
     caixa.append(cabeca, plano, rodape);
     return caixa;
   };
 
-  // ---------- gráfico único: barras de investimento, linha de cliques e faixa de impressões ----------
+  // ---------- gráfico único: custo de cada clique, semana a semana ----------
   const graficoSemanas = (r) => {
-    const topo = teto(r);
-    const maiorImpressao = Math.max(...r.semanas.map(s => s.impressoes));
+    const topo = maiorCpc(r) * 1.14;
+    const ultima = r.semanas.length - 1;
     const figura = el('figure', 'rel-grafico');
-    figura.append(el('h4', 'rel-subtitulo', 'Semana a semana'));
-
-    const legenda = el('ul', 'rel-legenda');
-    legenda.setAttribute('aria-hidden', 'true');
-    [['investimento', 'Investimento na semana, em reais'], ['cliques', 'Cliques no anúncio'], ['impressoes', 'Impressões: vezes em que o anúncio apareceu']].forEach(([tipo, texto]) => {
-      const item = el('li');
-      item.append(el('span', 'rel-marca rel-marca-' + tipo), texto);
-      legenda.append(item);
-    });
+    figura.append(el('h4', 'rel-subtitulo', `Cada clique custou ${reais(cpcDe(r.semanas[0]))} na primeira semana e ${reais(cpcDe(r.semanas[ultima]))} na última`));
 
     const desenho = el('div', 'rel-desenho');
     desenho.setAttribute('aria-hidden', 'true');
     desenho.style.setProperty('--semanas', r.semanas.length);
     const plano = el('div', 'rel-plano');
-    r.semanas.forEach(s => {
+    r.semanas.forEach((s, i) => {
       const coluna = el('div', 'rel-coluna');
-      const barra = el('span', 'rel-barra');
-      barra.style.setProperty('--h', (s.custo / topo) * 100 + '%');
-      barra.append(el('span', 'rel-barra-valor', reaisRedondo(s.custo)));
-      const ponto = el('span', 'rel-ponto');
-      ponto.style.setProperty('--y', (s.cliques / topo) * 100 + '%');
-      ponto.append(el('span', 'rel-ponto-valor', inteiro(s.cliques)));
-      coluna.append(barra, ponto);
+      const barra = el('span', 'rel-barra' + (i === ultima ? ' destaque' : ''));
+      barra.style.setProperty('--h', (cpcDe(s) / topo) * 100 + '%');
+      barra.append(el('span', 'rel-barra-valor', reais(cpcDe(s))));
+      coluna.append(barra);
       plano.append(coluna);
     });
-    plano.append(linhaCliques(r, 'rel-linha'));
 
     const datas = el('div', 'rel-faixa rel-datas');
     r.semanas.forEach(s => datas.append(el('span', '', s.rotulo)));
-
-    const vistas = el('div', 'rel-faixa rel-vistas');
-    r.semanas.forEach(s => {
-      const celula = el('span', '', inteiro(s.impressoes));
-      celula.style.setProperty('--w', (s.impressoes / maiorImpressao) * 100 + '%');
-      vistas.append(celula);
-    });
-
-    desenho.append(plano, datas, el('p', 'rel-faixa-nome', 'Dia em que a semana começou'), vistas, el('p', 'rel-faixa-nome', 'Impressões na semana'));
+    desenho.append(plano, datas, el('p', 'rel-faixa-nome', 'Dia em que a semana começou'));
 
     // os mesmos números em tabela, para leitor de tela
     // a tabela fica dentro de uma caixa escondida: tabela não encolhe a 1 px e criava rolagem lateral
     const tabela = el('table');
-    tabela.append(el('caption', '', `Investimento, cliques e impressões por semana, de ${r.periodo}`));
+    tabela.append(el('caption', '', `Custo por clique, investimento, cliques e impressões por semana, de ${r.periodo}`));
     const cabecalho = el('tr');
-    ['Semana que começou em', 'Investimento', 'Cliques', 'Impressões'].forEach(t => {
+    ['Semana que começou em', 'Custo por clique', 'Investimento', 'Cliques', 'Impressões'].forEach(t => {
       const th = el('th', '', t);
       th.scope = 'col';
       cabecalho.append(th);
@@ -120,14 +82,14 @@
       const tr = el('tr');
       const th = el('th', '', s.rotulo);
       th.scope = 'row';
-      tr.append(th, el('td', '', reais(s.custo)), el('td', '', inteiro(s.cliques)), el('td', '', inteiro(s.impressoes)));
+      tr.append(th, el('td', '', reais(cpcDe(s))), el('td', '', reais(s.custo)), el('td', '', inteiro(s.cliques)), el('td', '', inteiro(s.impressoes)));
       corpo.append(tr);
     });
     tabela.append(corpo);
 
     const soLeitor = el('div', 'rel-so-leitor');
     soLeitor.append(tabela);
-    figura.append(legenda, desenho, soLeitor);
+    figura.append(desenho, soLeitor);
     return figura;
   };
 

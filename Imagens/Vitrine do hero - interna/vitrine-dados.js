@@ -67,13 +67,13 @@ window.vitrineDados = {
     // cada item diz o cliente dele; formato 'horizontal' deita o celular na janela ampliada
     // (fotos do Citroën C3 e o vídeo da mesa posta retirados a pedido de Dominique em 30/11/2026)
     itens: [
-      { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-kicks.mp4', capa: 'video-kicks.jpg', titulo: 'Nissan Kicks 2023', alt: 'Vídeo de anúncio do Nissan Kicks 2023 da Nova América Veículos' },
-      { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-processo.mp4', capa: 'video-saborizze-processo.jpg', titulo: 'Dos ingredientes à selagem', alt: 'Vídeo vertical da Saborizze em três passos: ingredientes frescos e selecionados, forno de última geração e selagem das marmitas' },
-      { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-tracker.mp4', capa: 'video-tracker.jpg', titulo: 'Chevrolet Tracker Premier', alt: 'Vídeo de anúncio do Chevrolet Tracker Premier da Nova América Veículos' },
-      { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-molho.mp4', capa: 'video-saborizze-molho.jpg', titulo: 'Molho sobre o nhoque', alt: 'Concha despejando molho de carne sobre o nhoque na marmita, em cima da balança' },
-      { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-argo.mp4', capa: 'video-argo.jpg', titulo: 'Fiat Argo Drive 2024', alt: 'Vídeo de anúncio do Fiat Argo Drive 2024 da Nova América Veículos' },
-      { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-queijo.mp4', capa: 'video-saborizze-queijo.jpg', titulo: 'Queijo por cima', alt: 'Mão com luva espalhando queijo ralado sobre a marmita' },
-      { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-civic.mp4', capa: 'video-civic.jpg', titulo: 'Honda Civic LXR', alt: 'Vídeo de anúncio do Honda Civic LXR da Nova América Veículos' },
+      { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-kicks.mp4', capa: 'video-kicks.webp', titulo: 'Nissan Kicks 2023', alt: 'Vídeo de anúncio do Nissan Kicks 2023 da Nova América Veículos' },
+      { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-processo.mp4', capa: 'video-saborizze-processo.webp', titulo: 'Dos ingredientes à selagem', alt: 'Vídeo vertical da Saborizze em três passos: ingredientes frescos e selecionados, forno de última geração e selagem das marmitas' },
+      { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-tracker.mp4', capa: 'video-tracker.webp', titulo: 'Chevrolet Tracker Premier', alt: 'Vídeo de anúncio do Chevrolet Tracker Premier da Nova América Veículos' },
+      { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-molho.mp4', capa: 'video-saborizze-molho.webp', titulo: 'Molho sobre o nhoque', alt: 'Concha despejando molho de carne sobre o nhoque na marmita, em cima da balança' },
+      { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-argo.mp4', capa: 'video-argo.webp', titulo: 'Fiat Argo Drive 2024', alt: 'Vídeo de anúncio do Fiat Argo Drive 2024 da Nova América Veículos' },
+      { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-queijo.mp4', capa: 'video-saborizze-queijo.webp', titulo: 'Queijo por cima', alt: 'Mão com luva espalhando queijo ralado sobre a marmita' },
+      { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-civic.mp4', capa: 'video-civic.webp', titulo: 'Honda Civic LXR', alt: 'Vídeo de anúncio do Honda Civic LXR da Nova América Veículos' },
       { tipo: 'foto', formato: 'horizontal', cliente: 'Saborizze', arquivo: 'foto-saborizze-frango.webp', titulo: 'Frango com arroz e legumes', alt: 'Coxa de frango assada com arroz amarelo e legumes em cubos, num prato branco' },
       { tipo: 'foto', formato: 'horizontal', cliente: 'Saborizze', arquivo: 'foto-saborizze-abobrinha.webp', titulo: 'Rolinhos de abobrinha', alt: 'Rolinhos de abobrinha gratinados com molho de tomate e queijo' },
       { tipo: 'foto', formato: 'horizontal', cliente: 'Saborizze', arquivo: 'foto-saborizze-macarrao.webp', titulo: 'Macarrão ao molho', alt: 'Macarrão ao molho de tomate com queijo ralado e salsinha' },

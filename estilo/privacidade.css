@@ -1,0 +1,26 @@
+/* Política de privacidade · Ginga Mídia. Mesma identidade do site: creme, azul escuro, vermelho só na ação, uma fonte só. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--cor-fundo); color: var(--cor-texto); font-family: var(--fonte-texto); font-size: var(--t-texto); line-height: var(--entrelinha-texto, 1.5); }
+img { max-width: 100%; height: auto; display: block; }
+.pular { position: absolute; left: 16px; top: -60px; z-index: 200; padding: 12px 16px; background: var(--cor-texto); color: var(--cor-fundo); border-radius: var(--raio); }
+.pular:focus { top: 12px; }
+
+.priv-topo { padding: 20px 16px 8px; max-width: 760px; margin: 0 auto; }
+.priv-topo img { width: 132px; }
+.priv { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+.priv-rotulo { margin: 16px 0 8px; font-size: var(--t-rotulo); font-weight: 600; color: var(--cor-texto-suave); }
+.priv h1 { margin: 0 0 16px; font-family: var(--fonte-titulo); font-stretch: 62.5%; font-weight: 900; font-size: var(--t-titulo); line-height: 1; text-transform: uppercase; }
+.priv h2 { margin: 36px 0 8px; padding-top: 16px; border-top: 2px solid var(--cor-fio-forte); font-family: var(--fonte-titulo); font-stretch: 75%; font-weight: 800; font-size: var(--t-destaque); line-height: 1.15; text-transform: uppercase; }
+.priv p, .priv li { max-width: 68ch; }
+.priv p { margin: 0 0 12px; }
+.priv-abertura { font-size: var(--t-destaque); line-height: 1.4; }
+.priv-lista { margin: 0 0 12px; padding-left: 20px; }
+.priv-lista li { margin-bottom: 10px; }
+.priv a { color: var(--cor-texto); font-weight: 600; text-underline-offset: 2px; }
+.priv a:focus-visible, .priv-botao:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+.pendente { padding: 10px 12px; background: var(--campo-amarelo); color: var(--sobre-campo-amarelo); border-radius: var(--raio-pequeno); font-size: var(--t-rotulo); line-height: 1.45; }
+.priv-botao { min-height: 44px; padding: 10px 18px; background: var(--cor-acao); color: var(--cor-acao-texto); border: 0; border-radius: var(--raio); font: 600 var(--t-texto) var(--fonte-texto); cursor: pointer; transition: transform var(--duracao) var(--ease-saida); }
+.priv-botao:active { transform: scale(.97); }
+.priv-voltar { display: inline-block; margin-top: 12px; }
+.priv-rodape { max-width: 760px; margin: 0 auto; padding: 16px; border-top: 1px solid var(--cor-fio); font-size: var(--t-rotulo); color: var(--cor-texto-suave); }
+@media (prefers-reduced-motion: reduce) { .priv-botao { transition: none; } .priv-botao:active { transform: none; } }

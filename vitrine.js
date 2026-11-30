@@ -95,7 +95,7 @@
   const comecar = () => {
     if (window.vitrineDados) { iniciar(window.vitrineDados); return; }
     const s = document.createElement('script');
-    s.src = PASTA + 'vitrine-dados.js?v=20261130';
+    s.src = PASTA + 'vitrine-dados.js?v=20261130b';
     s.onload = () => window.vitrineDados && iniciar(window.vitrineDados);
     document.body.append(s);
   };

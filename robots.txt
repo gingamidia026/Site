@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /equipe.html
+
+Sitemap: https://gingamidia.com/sitemap.xml

@@ -1,0 +1,23 @@
+/* Aviso de privacidade (cookies.js). Barra no pé da tela; sem sombra colorida, só a identidade do site. */
+.aviso-privacidade {
+    position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 300;
+    max-width: 640px; margin: 0 auto; padding: 10px 12px 12px;
+    background: var(--cor-papel); color: var(--cor-texto);
+    border: 2px solid var(--cor-texto); border-radius: var(--raio);
+    box-shadow: var(--sombra-media);
+    font-family: var(--fonte-texto); font-size: var(--t-rotulo); line-height: 1.45;
+}
+.aviso-privacidade[hidden] { display: none; }
+.aviso-privacidade p { margin: 0 0 8px; max-width: 60ch; }
+.aviso-privacidade a { color: var(--cor-texto); font-weight: 600; text-underline-offset: 2px; }
+.aviso-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.aviso-botoes button {
+    min-height: 40px; padding: 6px 16px; border-radius: var(--raio); cursor: pointer;
+    font: 600 var(--t-rotulo) var(--fonte-texto);
+    transition: transform var(--duracao) var(--ease-saida);
+}
+.aviso-botoes button:active { transform: scale(.97); }
+.aviso-aceitar { background: var(--cor-acao); color: var(--cor-acao-texto); border: 2px solid var(--cor-acao); }
+.aviso-recusar { background: transparent; color: var(--cor-texto); border: 2px solid var(--cor-texto); }
+.aviso-privacidade a:focus-visible, .aviso-botoes button:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .aviso-botoes button { transition: none; } .aviso-botoes button:active { transform: none; } }
