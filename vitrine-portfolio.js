@@ -234,6 +234,12 @@
 
     // direcao: 1 vem da direita (próximo), -1 vem da esquerda (anterior), 0 sem deslize
     const mostrar = (i, tocar, direcao) => {
+      // foto ou vídeo horizontal: o celular deita (gira 90°) em vez de encolher a mídia na tela em pé
+      const deitar = itens[i].formato === 'horizontal';
+      const girar = deitar !== aparelho.classList.contains('port-deitado');
+      const antes = girar ? celular.getBoundingClientRect() : null;
+      aparelho.classList.toggle('port-deitado', deitar);
+      if (girar) direcao = 0;
       const velho = slideAtual;
       const novo = criarSlide(itens[i], pasta, 'cheia');
       tela.querySelectorAll('.port-slide').forEach(s => { if (s !== velho) soltarSlide(s); });
@@ -252,6 +258,15 @@
         }
       }
       if (tocar) tocarSlide(novo);
+      if (girar && antes.width && !reduzido) {
+        const depois = celular.getBoundingClientRect();
+        // começa com a forma antiga (girado e na escala do lado comprido de antes) e gira até a nova
+        const escala = Math.max(antes.width, antes.height) / Math.max(depois.width, depois.height);
+        celular.animate(
+          [{ transform: `rotate(${deitar ? 90 : -90}deg) scale(${escala})` }, { transform: 'none' }],
+          { duration: 420, easing: SAIDA }
+        );
+      }
 
       rotulo.textContent = `Portfólio · ${itens[i].cliente || p.cliente}`;
       legenda.textContent = `${itens[i].titulo} · ${tipoEmTexto(itens[i])}`;

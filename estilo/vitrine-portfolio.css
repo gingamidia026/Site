@@ -51,14 +51,9 @@
 /* vídeo da prévia: a capa fica de fundo até o vídeo começar a tocar */
 .port-slide-video { background: var(--fundo, var(--cor-texto)) center / cover no-repeat; }
 .port-slide video.port-aguarda { opacity: 0; }
-/* foto na janela: inteira, sobre ela mesma desfocada e escurecida para preencher a tela */
+/* foto na janela: inteira sobre a tela escura, sem cópia desfocada no fundo (pedido de Dominique, 30/11/2026) */
 .vitrine-portfolio .port-slide-foto { background: var(--cor-texto); }
-.vitrine-portfolio .port-slide-foto::before {
-    content: ""; position: absolute; inset: -12%;
-    background: var(--fundo) center / cover no-repeat;
-    filter: blur(14px) brightness(.6);
-}
-.vitrine-portfolio .port-slide-foto img { z-index: 1; object-fit: contain; }
+.vitrine-portfolio .port-slide-foto img { object-fit: contain; }
 .vitrine-portfolio .port-slide-video video { object-fit: contain; }
 
 /* ----- prévia dentro do selo: dois celulares lado a lado, levemente inclinados ----- */
@@ -83,8 +78,20 @@
     --folga: 8px;
     /* altura de até 80vh (e 640 px), sem passar da largura que sobra à janela depois das duas setas */
     --c: min(calc(min(80vh, 640px) * 9 / 19), calc(100cqw - 2 * (var(--seta) + var(--folga))));
+    /* largura do celular deitado (fotos e vídeos horizontais) */
+    --l: min(calc(100cqw - 2 * (var(--seta) + var(--folga))), 760px);
     display: flex; align-items: center; justify-content: center; gap: var(--folga);
 }
+
+/* celular deitado: o lado curto vira o --c, para as bordas, a ilha e o raio seguirem o mesmo desenho */
+.port-deitado .celular { --c: calc(var(--l) * 9 / 19); width: var(--l); aspect-ratio: 19 / 9; }
+.port-deitado .celular-ilha {
+    top: 50%; left: calc(var(--c) * .075);
+    translate: 0 -50%;
+    width: calc(var(--c) * .06); height: calc(var(--c) * .26);
+}
+/* na tela deitada a foto preenche tudo (corta um pouco em cima e embaixo) */
+.port-deitado .port-slide-foto img { object-fit: cover; }
 
 /* janela estreita (celular): o celular ocupa a largura toda e as setas descem para os dois cantos de baixo dele */
 @container (max-width: 480px) {
@@ -95,10 +102,12 @@
         justify-content: space-between;
         row-gap: 12px;
         width: var(--c);
+        --l: 100cqw;
     }
+    .port-aparelho.port-deitado { width: var(--l); }
     .port-aparelho .celular { grid-column: 1 / -1; grid-row: 1; }
     .port-seta-ant { grid-column: 1; grid-row: 2; }
-    .port-seta-prox { grid-column: 2; grid-row: 2; }
+    .port-seta-prox { grid-column: 2; grid-row: 2; justify-self: end; }
 }
 
 .port-seta {
