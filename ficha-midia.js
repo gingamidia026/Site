@@ -77,6 +77,18 @@
 
   const fichaAmpliada = (copia) => {
     if (!copia.classList || !copia.classList.contains('ficha')) return;
+    // nos celulares desenhados, a ficha fechada mostra só a capa (o Firefox do celular
+    // não desenha vídeo dentro do celular inclinado); ampliada, a capa vira o vídeo
+    copia.querySelectorAll('img[data-video]').forEach((capa) => {
+      const video = document.createElement('video');
+      video.src = capa.dataset.video;
+      video.poster = capa.currentSrc || capa.src;
+      video.setAttribute('aria-label', capa.alt);
+      video.dataset.fichaVideo = '';
+      Object.assign(video, { muted: true, loop: true, playsInline: true });
+      capa.closest('.ficha-celular')?.classList.add('ficha-celular-video');
+      capa.replaceWith(video);
+    });
     copia.querySelectorAll('video[data-ficha-video]').forEach((video) => {
       video.controls = true;
       video.preload = 'metadata';

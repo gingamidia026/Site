@@ -38,7 +38,7 @@
     <link rel="apple-touch-icon" href="Imagens/Favicon-onca-grande-180.png">
 
     <!-- Estilos -->
-    <link rel="stylesheet" href="estilo/principal.css?v=20261130i">
+    <link rel="stylesheet" href="estilo/principal.css?v=20261130j">
 
     <!-- Fonte: Archivo, local (estilo/fontes.css) -->
     <link rel="preload" href="estilo/fontes/Archivo-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -303,8 +303,8 @@
                         <!-- Trabalhos reais de clientes, com autorização confirmada por Dominique (25/11 e 30/11/2026).
                              Quando a foto da Ana chegar, ela entra aqui e o vídeo passa para a coluna lateral. -->
                         <figure class="ficha-foto ficha-celulares">
-                            <div class="ficha-celular ficha-celular-esquerdo"><span class="ficha-celular-ilha" aria-hidden="true"></span><div class="ficha-celular-tela"><video data-ficha-video src="Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-processo.mp4" poster="Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-processo.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Vídeo vertical da Saborizze em três passos: ingredientes frescos, forno e selagem das marmitas"></video></div></div>
-                            <div class="ficha-celular ficha-celular-direito"><span class="ficha-celular-ilha" aria-hidden="true"></span><div class="ficha-celular-tela"><video data-ficha-video src="Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-molho.mp4" poster="Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-molho.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Concha despejando molho de carne sobre o nhoque na marmita, vídeo para a Saborizze"></video></div></div>
+                            <div class="ficha-celular ficha-celular-esquerdo"><span class="ficha-celular-ilha" aria-hidden="true"></span><div class="ficha-celular-tela"><img data-video="Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-processo.mp4" src="Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-processo.webp" alt="Vídeo vertical da Saborizze em três passos: ingredientes frescos, forno e selagem das marmitas" width="540" height="960" loading="lazy"></div></div>
+                            <div class="ficha-celular ficha-celular-direito"><span class="ficha-celular-ilha" aria-hidden="true"></span><div class="ficha-celular-tela"><img data-video="Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-molho.mp4" src="Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-molho.webp" alt="Concha despejando molho de carne sobre o nhoque na marmita, vídeo para a Saborizze" width="540" height="960" loading="lazy"></div></div>
                             <figcaption class="ficha-legenda">Reels · Saborizze</figcaption>
                         </figure>
 
@@ -318,8 +318,8 @@
                             <div class="ficha-mini-img"><img src="Imagens/Vitrine%20do%20hero%20-%20interna/foto-saborizze-frango.webp" alt="Coxa de frango assada com arroz colorido e batatas douradas, foto para a Saborizze" width="1600" height="1067" loading="lazy"></div>
                         </div>
                         <div class="ficha-mini">
-                            <span class="ficha-rotulo">Redes</span>
-                            <div class="ficha-mini-img"><video data-ficha-video src="Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-queijo.mp4" poster="Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-queijo.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Mão com luva espalhando queijo ralado sobre a marmita, vídeo para a Saborizze"></video></div>
+                            <span class="ficha-rotulo">Bastidores</span>
+                            <div class="ficha-mini-img"><img src="Imagens/Vitrine%20do%20hero%20-%20interna/foto-saborizze-producao.webp" alt="Marmita com queijo e salsinha na frente de outras marmitas na produção da Saborizze" width="1600" height="1067" loading="lazy"></div>
                         </div>
                         </div>
                     </div>
@@ -416,51 +416,52 @@
             <div class="conteudo">
                 <h2 class="titulo-grande">Alguns<br>trabalhos</h2>
                 <p class="secao-intro">
-                    Peça pelo WhatsApp exemplos de fotos, vídeos, sites e anúncios feitos pela Ginga.
+                    Toque num trabalho para ver as fotos, os vídeos e o site de perto.
                 </p>
 
                 <div class="grade-portfolio">
-                    <!-- Troque cada <span>Foto N</span> por <img src="Imagens/Portfolio/foto1.jpg" alt="descrição"> -->
+                    <!-- Trabalhos reais de clientes, com autorização confirmada por Dominique (25/11 e 30/11/2026).
+                         Ampliado, cada selo vira galeria (portfolio-selos.js). -->
                     <figure class="selo selo-laranja revelar" data-ampliar>
                         <div class="selo-face tema-minas">
-                            <div class="foto-espaco"><span>Foto 1</span></div>
-                            <figcaption><span class="selo-nome fonte-titulo">Fotografia de produto</span><span class="selo-valor">01</span></figcaption>
+                            <div class="foto-espaco" data-galeria="fotos"><img src="Imagens/Vitrine%20do%20hero%20-%20interna/foto-saborizze-lasanha.webp" alt="Fatia de lasanha gratinada com folhas de manjericão, foto para a Saborizze" width="540" height="960" loading="lazy"></div>
+                            <figcaption><span class="selo-nome fonte-titulo">Fotos de prato</span><span class="selo-valor">01</span></figcaption>
                             <div class="selo-mais" hidden>
-                                <p>Cliente: nome do cliente. Escreva aqui um resumo do projeto: o que o cliente precisava, o que foi feito e o resultado.</p>
-                                <a class="botao botao-principal" href="https://wa.me/5516996076565?text=Ol%C3%A1%21%20Vi%20no%20portf%C3%B3lio%20do%20site%20o%20trabalho%20%22Fotografia%20de%20produto%22%20e%20quero%20algo%20parecido." target="_blank" rel="noopener">Quero algo assim</a>
+                                <p>Cliente: Saborizze, marmitas. Fotos dos pratos e da produção das marmitas, de perto e com a comida em destaque.</p>
+                                <a class="botao botao-principal" href="https://wa.me/5516996076565?text=Ol%C3%A1%21%20Vi%20no%20portf%C3%B3lio%20do%20site%20o%20trabalho%20%22Fotos%20de%20prato%22%20e%20quero%20algo%20parecido." target="_blank" rel="noopener">Quero algo assim</a>
                             </div>
                         </div>
-                    <button class="ver-mais" type="button" aria-haspopup="dialog" aria-label="Ampliar: Fotografia de produto">Ver mais</button></figure>
+                    <button class="ver-mais" type="button" aria-haspopup="dialog" aria-label="Ampliar: Fotos de prato">Ver mais</button></figure>
                     <figure class="selo selo-vermelho revelar" data-ampliar>
                         <div class="selo-face tema-pantanal">
-                            <div class="foto-espaco"><span>Foto 2</span></div>
-                            <figcaption><span class="selo-nome fonte-titulo">Vídeo institucional</span><span class="selo-valor">02</span></figcaption>
+                            <div class="foto-espaco" data-galeria="reels"><img src="Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-molho.webp" alt="Concha despejando molho de carne sobre o nhoque na marmita, vídeo da Saborizze" width="540" height="960" loading="lazy"></div>
+                            <figcaption><span class="selo-nome fonte-titulo">Reels</span><span class="selo-valor">02</span></figcaption>
                             <div class="selo-mais" hidden>
-                                <p>Cliente: nome do cliente. Escreva aqui um resumo do projeto: o que o cliente precisava, o que foi feito e o resultado.</p>
-                                <a class="botao botao-principal" href="https://wa.me/5516996076565?text=Ol%C3%A1%21%20Vi%20no%20portf%C3%B3lio%20do%20site%20o%20trabalho%20%22V%C3%ADdeo%20institucional%22%20e%20quero%20algo%20parecido." target="_blank" rel="noopener">Quero algo assim</a>
+                                <p>Cliente: Saborizze, marmitas. Vídeos verticais para o Instagram, dos ingredientes frescos à selagem das marmitas.</p>
+                                <a class="botao botao-principal" href="https://wa.me/5516996076565?text=Ol%C3%A1%21%20Vi%20no%20portf%C3%B3lio%20do%20site%20o%20trabalho%20%22Reels%22%20e%20quero%20algo%20parecido." target="_blank" rel="noopener">Quero algo assim</a>
                             </div>
                         </div>
-                    <button class="ver-mais" type="button" aria-haspopup="dialog" aria-label="Ampliar: Vídeo institucional">Ver mais</button></figure>
+                    <button class="ver-mais" type="button" aria-haspopup="dialog" aria-label="Ampliar: Reels">Ver mais</button></figure>
                     <figure class="selo selo-amarelo revelar" data-ampliar>
                         <div class="selo-face tema-cerrado">
-                            <div class="foto-espaco"><span>Foto 3</span></div>
-                            <figcaption><span class="selo-nome fonte-titulo">Site para loja virtual</span><span class="selo-valor">03</span></figcaption>
+                            <div class="foto-espaco" data-galeria="carros"><img src="Imagens/Vitrine%20do%20hero%20-%20interna/video-argo.webp" alt="Capa do vídeo de anúncio do Fiat Argo Drive 2024 da Nova América Veículos" width="540" height="960" loading="lazy"></div>
+                            <figcaption><span class="selo-nome fonte-titulo">Vídeos de carro</span><span class="selo-valor">03</span></figcaption>
                             <div class="selo-mais" hidden>
-                                <p>Cliente: nome do cliente. Escreva aqui um resumo do projeto: o que o cliente precisava, o que foi feito e o resultado.</p>
-                                <a class="botao botao-principal" href="https://wa.me/5516996076565?text=Ol%C3%A1%21%20Vi%20no%20portf%C3%B3lio%20do%20site%20o%20trabalho%20%22Site%20para%20loja%20virtual%22%20e%20quero%20algo%20parecido." target="_blank" rel="noopener">Quero algo assim</a>
+                                <p>Cliente: Nova América Veículos. Um vídeo de anúncio para cada carro da loja, com o modelo, o ano e o preço na tela.</p>
+                                <a class="botao botao-principal" href="https://wa.me/5516996076565?text=Ol%C3%A1%21%20Vi%20no%20portf%C3%B3lio%20do%20site%20o%20trabalho%20%22V%C3%ADdeos%20de%20carro%22%20e%20quero%20algo%20parecido." target="_blank" rel="noopener">Quero algo assim</a>
                             </div>
                         </div>
-                    <button class="ver-mais" type="button" aria-haspopup="dialog" aria-label="Ampliar: Site para loja virtual">Ver mais</button></figure>
+                    <button class="ver-mais" type="button" aria-haspopup="dialog" aria-label="Ampliar: Vídeos de carro">Ver mais</button></figure>
                     <figure class="selo selo-laranja revelar" data-ampliar>
                         <div class="selo-face tema-carnaval">
-                            <div class="foto-espaco"><span>Foto 4</span></div>
-                            <figcaption><span class="selo-nome fonte-titulo">Campanha no Instagram</span><span class="selo-valor">04</span></figcaption>
+                            <div class="foto-espaco" data-galeria="site"><img src="Imagens/Vitrine%20do%20hero%20-%20interna/site-sabrina-celular.webp" alt="Site da advogada Sabrina Conrado aberto no celular" width="540" height="960" loading="lazy"></div>
+                            <figcaption><span class="selo-nome fonte-titulo">Site de advogada</span><span class="selo-valor">04</span></figcaption>
                             <div class="selo-mais" hidden>
-                                <p>Cliente: nome do cliente. Escreva aqui um resumo do projeto: o que o cliente precisava, o que foi feito e o resultado.</p>
-                                <a class="botao botao-principal" href="https://wa.me/5516996076565?text=Ol%C3%A1%21%20Vi%20no%20portf%C3%B3lio%20do%20site%20o%20trabalho%20%22Campanha%20no%20Instagram%22%20e%20quero%20algo%20parecido." target="_blank" rel="noopener">Quero algo assim</a>
+                                <p>Cliente: advogada Sabrina Conrado. Site com as áreas de atuação e o WhatsApp do escritório, feito para abrir bem no celular.</p>
+                                <a class="botao botao-principal" href="https://wa.me/5516996076565?text=Ol%C3%A1%21%20Vi%20no%20portf%C3%B3lio%20do%20site%20o%20trabalho%20%22Site%20de%20advogada%22%20e%20quero%20algo%20parecido." target="_blank" rel="noopener">Quero algo assim</a>
                             </div>
                         </div>
-                    <button class="ver-mais" type="button" aria-haspopup="dialog" aria-label="Ampliar: Campanha no Instagram">Ver mais</button></figure>
+                    <button class="ver-mais" type="button" aria-haspopup="dialog" aria-label="Ampliar: Site de advogada">Ver mais</button></figure>
                 </div>
             </div>
         </section>
@@ -609,7 +610,8 @@
     <script defer src="vitrine-portfolio.js?v=20261130"></script>
     <script defer src="vitrine-site.js"></script>
     <script defer src="passos.js"></script>
-    <script defer src="ficha-midia.js?v=20261130b"></script>
+    <script defer src="ficha-midia.js?v=20261130c"></script>
+    <script defer src="portfolio-selos.js?v=20261130"></script>
     <script defer src="cookies.js?v=20261130c"></script>
     <script defer src="/coleta-ginga.js?v=20261130" data-cliente="ginga" data-consentimento="ginga" data-caixa="https://ginga-medicao-caixa.ginga-midia.workers.dev/coleta"></script>
 </body>

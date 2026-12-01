@@ -414,3 +414,6 @@
 .modal-ficha .ficha-grafico rect:focus-visible { outline: 2px solid var(--cor-texto); }
 .modal-ficha .ficha-grafico { grid-template-rows: minmax(0, 1fr) auto auto; }
 .ficha-medida .ficha-numeros { font-size: .8125rem; }
+
+/* celular com vídeo na ficha ampliada: sem inclinação (Firefox do celular deixa a tela de cor lisa) */
+.ficha-celular-video { rotate: none; }
