@@ -28,6 +28,75 @@
     });
   };
 
+  // ---------- ficha ampliada: tudo interativo, como a vitrine ----------
+  // vídeos com controles (som, pausa, avanço); telas de site viram o site de verdade,
+  // dentro do celular desenhado; barras do gráfico mostram os cliques de cada semana.
+  const LARGURA_SITE = 390;   // o site abre na largura de um celular e é reduzido para caber na tela
+
+  const sitesDeVerdade = (copia) => {
+    copia.querySelectorAll('.ficha-celular-tela[data-ficha-site]').forEach((tela) => {
+      const imagem = tela.querySelector('img');
+      const quadro = document.createElement('iframe');
+      quadro.src = tela.dataset.fichaSite;
+      quadro.title = imagem ? imagem.alt : 'Site no celular';
+      quadro.loading = 'lazy';
+      quadro.referrerPolicy = 'no-referrer';
+      const ajustar = () => {
+        const largura = tela.clientWidth;
+        if (!largura) return;
+        const escala = largura / LARGURA_SITE;
+        quadro.style.transform = `scale(${escala})`;
+        quadro.style.height = `${tela.clientHeight / escala}px`;
+      };
+      tela.append(quadro);
+      // a imagem fica por baixo até o site carregar
+      quadro.addEventListener('load', () => imagem && imagem.remove(), { once: true });
+      if ('ResizeObserver' in window) new ResizeObserver(ajustar).observe(tela);
+      requestAnimationFrame(ajustar);
+    });
+  };
+
+  const graficoInterativo = (copia) => {
+    copia.querySelectorAll('.ficha-grafico').forEach((grafico) => {
+      const detalhe = grafico.querySelector('.ficha-grafico-detalhe');
+      const barras = grafico.querySelectorAll('rect[data-cliques]');
+      if (!detalhe || !barras.length) return;
+      detalhe.hidden = false;
+      const mostrar = (barra) => {
+        barras.forEach((b) => b.classList.toggle('ativo', b === barra));
+        detalhe.textContent = `Semana de ${barra.dataset.semana}: ${barra.dataset.cliques} cliques`;
+      };
+      barras.forEach((barra) => {
+        barra.setAttribute('tabindex', '0');
+        barra.setAttribute('role', 'button');
+        barra.setAttribute('aria-label', `Semana de ${barra.dataset.semana}: ${barra.dataset.cliques} cliques`);
+        ['pointerenter', 'click', 'focus'].forEach((tipo) => barra.addEventListener(tipo, () => mostrar(barra)));
+      });
+    });
+  };
+
+  const fichaAmpliada = (copia) => {
+    if (!copia.classList || !copia.classList.contains('ficha')) return;
+    copia.querySelectorAll('video[data-ficha-video]').forEach((video) => {
+      video.controls = true;
+      video.preload = 'metadata';
+    });
+    sitesDeVerdade(copia);
+    graficoInterativo(copia);
+  };
+
   ligar(document);
-  document.addEventListener('selo:aberto', (evento) => ligar(evento.detail.copia));
+  document.addEventListener('selo:aberto', (evento) => {
+    fichaAmpliada(evento.detail.copia);
+    ligar(evento.detail.copia);
+  });
+
+  // ao fechar a janela, para os vídeos e tira os sites (a janela só esconde o conteúdo)
+  const janela = document.getElementById('modalSelo');
+  if (janela) {
+    janela.addEventListener('close', () => {
+      janela.querySelectorAll('video').forEach((v) => v.pause());
+      janela.querySelectorAll('.ficha-celular-tela iframe').forEach((f) => f.remove());
+    });
+  }
 })();
