@@ -22,7 +22,7 @@
     ],
     reels: [
       video('video-saborizze-molho.mp4', 'Molho sobre o nhoque', 'Concha despejando molho de carne sobre o nhoque na marmita'),
-      video('video-saborizze-processo.mp4', 'Dos ingredientes à selagem', 'Vídeo da Saborizze em três passos: ingredientes, forno e selagem das marmitas'),
+      video('video-saborizze-processo.mp4', 'Do preparo à selagem', 'Vídeo da Saborizze em quatro passos: preparo, forno, ultracongelamento e selagem das marmitas'),
       video('video-saborizze-queijo.mp4', 'Queijo por cima', 'Mão com luva espalhando queijo ralado sobre a marmita')
     ],
     carros: [
@@ -30,6 +30,32 @@
       video('video-kicks.mp4', 'Nissan Kicks 2023', 'Vídeo de anúncio do Nissan Kicks 2023 da Nova América Veículos'),
       video('video-tracker.mp4', 'Chevrolet Tracker Premier', 'Vídeo de anúncio do Chevrolet Tracker Premier da Nova América Veículos'),
       video('video-civic.mp4', 'Honda Civic LXR', 'Vídeo de anúncio do Honda Civic LXR da Nova América Veículos')
+    ],
+    posts: [
+      foto('post-na-feirao.webp', 'Feirão: transferência grátis', 'Publicação da Nova América Veículos: feirão de sexta e sábado com transferência grátis em qualquer carro comprado'),
+      foto('post-na-nota-google.webp', 'Nota 5,0 no Google', 'Publicação da Nova América Veículos com a nota 5,0 no Google e a frase "Quem conhece, recomenda"'),
+      foto('post-na-como-achar.webp', 'Como achar a loja no Google', 'Publicação da Nova América Veículos com o passo a passo para achar a loja no Google e ler as avaliações'),
+      foto('post-na-convite.webp', 'Convite para a visita', 'Publicação da Nova América Veículos convidando para conhecer a loja, com mais de 20 carros esperando'),
+      foto('post-na-financie.webp', 'Financie com as melhores condições', 'Publicação da Nova América Veículos sobre financiamento do Nissan Kicks')
+    ],
+    ginga: [
+      video('video-ginga-anuncio-whatsapp.mp4', 'Do anúncio ao WhatsApp', 'Vídeo da Ginga Mídia que mostra em quatro passos como o anúncio leva o cliente ao WhatsApp'),
+      video('video-ginga-site.mp4', 'Apresentação do site', 'Vídeo da Ginga Mídia que apresenta o site e o relatório do anúncio')
+    ],
+    catalogo: [
+      foto('catalogo-na-kicks.webp', 'Nissan Kicks', 'Capa do catálogo de WhatsApp da Nova América Veículos: Nissan Kicks'),
+      foto('catalogo-na-tracker.webp', 'Chevrolet Tracker Premier', 'Capa do catálogo de WhatsApp da Nova América Veículos: Chevrolet Tracker Premier'),
+      foto('catalogo-na-argo.webp', 'Fiat Argo Drive', 'Capa do catálogo de WhatsApp da Nova América Veículos: Fiat Argo Drive'),
+      foto('catalogo-na-onix.webp', 'Chevrolet Onix LT 1.4', 'Capa do catálogo de WhatsApp da Nova América Veículos: Chevrolet Onix LT 1.4'),
+      foto('catalogo-na-civic.webp', 'Honda Civic', 'Capa do catálogo de WhatsApp da Nova América Veículos: Honda Civic')
+    ],
+    carrossel: [
+      foto('post-ginga-capa.webp', 'O que a Ginga faz diferente', 'Capa do carrossel da Ginga Mídia: o que a Ginga faz diferente com o seu negócio'),
+      foto('post-ginga-time.webp', 'Um só time para tudo', 'Lâmina do carrossel da Ginga Mídia: um só time para tudo'),
+      foto('post-ginga-proposta.webp', 'Proposta por escrito', 'Lâmina do carrossel da Ginga Mídia: proposta por escrito'),
+      foto('post-ginga-etapa.webp', 'Você aprova cada etapa', 'Lâmina do carrossel da Ginga Mídia: você aprova cada etapa'),
+      foto('post-ginga-resumo.webp', 'Resumo todo mês', 'Lâmina do carrossel da Ginga Mídia: resumo todo mês'),
+      foto('post-ginga-final.webp', 'Vamos conversar?', 'Lâmina final do carrossel da Ginga Mídia: vamos conversar?')
     ],
     site: [
       { tipo: 'site', endereco: 'https://www.advogadasabrina.com.br/', capa: 'site-sabrina-celular.webp', titulo: 'No celular: toque e role o site', alt: 'Site da advogada Sabrina Conrado aberto no celular' },
@@ -130,7 +156,27 @@
     mostrar(0);
   };
 
+  // ---------- selos fechados: fotos e vídeos se alternam sozinhos, como na vitrine do topo ----------
+  // Vídeo toca mudo e em laço, só com o selo à vista; sem baixar nada antes da vez dele.
+  // O primeiro item de cada galeria é a capa que já está no HTML. Menos movimento: fica a capa.
+  const rodizios = [];
+  document.querySelectorAll('.grade-portfolio .foto-espaco[data-galeria]').forEach((espaco, n) => {
+    const itens = GALERIAS[espaco.dataset.galeria];
+    if (!itens || itens.length < 2 || itens.some((i) => i.tipo === 'site') || !window.RodizioMidia) return;
+    const controle = window.RodizioMidia.rodar(espaco, [{
+      tela: espaco,
+      atraso: (n % 4) * 350,   // os selos não trocam todos juntos
+      itens: itens.map((i) => ({
+        tipo: i.tipo,
+        arquivo: PASTA + i.arquivo,
+        capa: i.capa ? PASTA + i.capa : undefined
+      }))
+    }], { periodoFoto: 3000, periodoVideo: 5000 });
+    if (controle) rodizios.push(controle);
+  });
+
   document.addEventListener('selo:aberto', ({ detail }) => {
+    rodizios.forEach((c) => c(true));   // com a janela aberta, os selos de trás ficam parados
     const espaco = detail.copia.querySelector('.foto-espaco[data-galeria]');
     const itens = espaco && GALERIAS[espaco.dataset.galeria];
     if (itens) montar(espaco, itens);
@@ -140,6 +186,7 @@
   const janela = document.getElementById('modalSelo');
   if (janela) {
     janela.addEventListener('close', () => {
+      rodizios.forEach((c) => c(false));
       janela.querySelectorAll('.galeria video').forEach((v) => v.pause());
       janela.querySelectorAll('.galeria iframe').forEach((f) => f.remove());
     });

@@ -417,3 +417,18 @@
 
 /* celular com vídeo na ficha ampliada: sem inclinação (Firefox do celular deixa a tela de cor lisa) */
 .ficha-celular-video { rotate: none; }
+
+/* rodízio de vídeos e fotos (rodizio-midia.js, como a vitrine do início): celulares da ficha da Ana e selos de
+   "Alguns trabalhos". A capa fica no fundo da tela e o vídeo só aparece quando o primeiro quadro toca (sem piscar preto) */
+.rodizio-slide { position: absolute; inset: 0; overflow: hidden; background: var(--cor-texto); }
+.rodizio-slide-video { background: var(--fundo, var(--cor-texto)) center / cover no-repeat; }
+.rodizio-slide :is(img, video) {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    max-width: none; max-height: none;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    -webkit-user-drag: none;
+}
+.rodizio-slide video.rodizio-aguarda { opacity: 0; }

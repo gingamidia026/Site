@@ -68,7 +68,7 @@ window.vitrineDados = {
     // (fotos do Citroën C3 e o vídeo da mesa posta retirados a pedido de Dominique em 30/11/2026)
     itens: [
       { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-kicks.mp4', capa: 'video-kicks.webp', titulo: 'Nissan Kicks 2023', alt: 'Vídeo de anúncio do Nissan Kicks 2023 da Nova América Veículos' },
-      { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-processo.mp4', capa: 'video-saborizze-processo.webp', titulo: 'Dos ingredientes à selagem', alt: 'Vídeo vertical da Saborizze em três passos: ingredientes frescos e selecionados, forno de última geração e selagem das marmitas' },
+      { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-processo.mp4', capa: 'video-saborizze-processo.webp', titulo: 'Do preparo à selagem', alt: 'Vídeo vertical da Saborizze em quatro passos: preparo com queijo na balança, forno, ultracongelamento e selagem das marmitas' },
       { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-tracker.mp4', capa: 'video-tracker.webp', titulo: 'Chevrolet Tracker Premier', alt: 'Vídeo de anúncio do Chevrolet Tracker Premier da Nova América Veículos' },
       { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-molho.mp4', capa: 'video-saborizze-molho.webp', titulo: 'Molho sobre o nhoque', alt: 'Concha despejando molho de carne sobre o nhoque na marmita, em cima da balança' },
       { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-argo.mp4', capa: 'video-argo.webp', titulo: 'Fiat Argo Drive 2024', alt: 'Vídeo de anúncio do Fiat Argo Drive 2024 da Nova América Veículos' },

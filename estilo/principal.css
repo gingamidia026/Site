@@ -2351,7 +2351,7 @@ body.modal-aberto { overflow: hidden; }
 .modal-conteudo .ficha-celular-video { rotate: none; }
 
 /* ---------- Alguns trabalhos: capa no selo e galeria no selo ampliado (portfolio-selos.js) ---------- */
-.grade-portfolio .foto-espaco { overflow: hidden; }
+.grade-portfolio .foto-espaco { position: relative; overflow: hidden; }
 .foto-espaco[data-galeria="site"] img { object-position: top center; }
 .galeria { position: relative; display: grid; gap: 12px; outline: none; }
 .galeria:focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 4px; }
@@ -2433,3 +2433,18 @@ body.modal-aberto { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .galeria-tela { animation: none; } }
 .modal-conteudo .selo-face:has(.galeria) { padding: 64px 20px 24px; }
 @media (min-width: 700px) { .modal-conteudo .selo-face:has(.galeria) { padding: 32px 72px 32px 32px; } }
+
+/* rodízio de vídeos e fotos (rodizio-midia.js, como a vitrine do início): celulares da ficha da Ana e selos de
+   "Alguns trabalhos". A capa fica no fundo da tela e o vídeo só aparece quando o primeiro quadro toca (sem piscar preto) */
+.rodizio-slide { position: absolute; inset: 0; overflow: hidden; background: var(--cor-texto); }
+.rodizio-slide-video { background: var(--fundo, var(--cor-texto)) center / cover no-repeat; }
+.rodizio-slide :is(img, video) {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    max-width: none; max-height: none;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    -webkit-user-drag: none;
+}
+.rodizio-slide video.rodizio-aguarda { opacity: 0; }
