@@ -72,8 +72,8 @@
     place-items: center;
     overflow: hidden;
 }
-.ficha-medalha img { width: auto; height: 86%; }
-/* a onça inteira, sentada, é mais alta que larga: entra pela altura do círculo */
+.ficha-medalha img { width: 100%; height: 100%; object-fit: cover; }
+/* foto recortada da pessoa da equipe, sem fundo, preenche o círculo */
 
 .ficha-faixa {
     background-color: var(--cor-texto);
