@@ -2468,6 +2468,8 @@ body.modal-aberto { overflow: hidden; }
 
 /* Ana ampliada: a capa parada fica por baixo e o vídeo aparece quando o primeiro quadro toca */
 .ficha-celular-tela video.ficha-video-aguarda { opacity: 0; }
+/* celulares com vídeo, na página e na janela: retos (o Firefox do celular pinta a tela de cor lisa se inclinados) */
+.ficha-celulares .ficha-celular-video { rotate: none; }
 
 /* Dominique ampliada: a imagem do site fica à vista até o site de verdade carregar por cima */
 .ficha-celular-tela iframe { transition: opacity .3s var(--ease-saida); }
