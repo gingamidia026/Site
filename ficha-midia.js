@@ -46,6 +46,10 @@
     const lista = RODIZIOS[figura.dataset.rodizio];
     const pasta = figura.dataset.pasta;
     const telas = figura.querySelectorAll('.ficha-celular-tela');
+    telas.forEach((tela) => {
+      const capa = tela.querySelector('img[data-video]');
+      if (capa && !tela.dataset.alt) tela.dataset.alt = capa.alt;
+    });
     if (!lista || !pasta || !window.RodizioMidia || telas.length < lista.length) return null;
     const partes = lista.map((itens, k) => ({
       tela: telas[k],
@@ -55,6 +59,44 @@
         : { tipo, arquivo: `${pasta}foto-saborizze-${nome}.webp` })
     }));
     return window.RodizioMidia.rodar(figura, partes, { periodoFoto: PERIODO, periodoVideo: PERIODO });
+  };
+
+  // ---------- ficha ampliada da Ana: um vídeo só em cada celular ----------
+  // Sem rodízio na janela: cada celular fica reto (o Firefox do celular pinta a tela de cor lisa quando o
+  // vídeo está dentro de um elemento inclinado) e toca o primeiro vídeo da lista dele, mudo e em laço.
+  // A capa parada fica por baixo e o vídeo só aparece quando o primeiro quadro toca.
+  const videoUnico = (figura) => {
+    const lista = RODIZIOS[figura.dataset.rodizio];
+    const pasta = figura.dataset.pasta;
+    if (!lista || !pasta) return;
+    figura.querySelectorAll('.ficha-celular-tela').forEach((tela, k) => {
+      const escolhido = (lista[k] || []).find(([tipo]) => tipo === 'video');
+      if (!escolhido) return;
+      const base = `${pasta}video-saborizze-${escolhido[1]}`;
+      const capa = document.createElement('img');
+      capa.src = `${base}.webp`;
+      capa.alt = '';
+      capa.decoding = 'async';
+      const video = document.createElement('video');
+      Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'auto' });
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.poster = capa.src;
+      video.src = `${base}.mp4`;
+      video.setAttribute('aria-label', tela.dataset.alt || 'Vídeo feito pela Ana para a Saborizze');
+      video.classList.add('ficha-video-aguarda');
+      video.addEventListener('playing', () => video.classList.remove('ficha-video-aguarda'), { once: true });
+      tela.replaceChildren(capa, video);
+      tela.closest('.ficha-celular')?.classList.add('ficha-celular-video');
+      if (menosMovimento.matches) {
+        video.controls = true;           // quem pede menos movimento escolhe quando tocar
+        video.classList.remove('ficha-video-aguarda');
+      } else {
+        video.autoplay = true;
+        video.play().catch(() => {});
+      }
+    });
+    figura.removeAttribute('data-rodizio');
   };
 
   // ---------- ficha ampliada: tudo interativo, como a vitrine ----------
@@ -77,11 +119,24 @@
         quadro.style.transform = `scale(${escala})`;
         quadro.style.height = `${tela.clientHeight / escala}px`;
       };
+      // a imagem parada fica à vista até o site carregar; o site entra por cima, invisível, e aparece pronto
+      quadro.classList.add('ficha-site-carregando');
       tela.append(quadro);
-      // a imagem fica por baixo até o site carregar
-      quadro.addEventListener('load', () => imagem && imagem.remove(), { once: true });
+      quadro.addEventListener('load', () => {
+        quadro.classList.remove('ficha-site-carregando');
+        setTimeout(() => imagem && imagem.remove(), 400);
+      }, { once: true });
       if ('ResizeObserver' in window) new ResizeObserver(ajustar).observe(tela);
       requestAnimationFrame(ajustar);
+    });
+    // aviso perto dos celulares: as telas são os sites de verdade
+    copia.querySelectorAll('.ficha-celulares').forEach((figura) => {
+      if (!figura.querySelector('[data-ficha-site]') || figura.querySelector('.ficha-interativo')) return;
+      const aviso = document.createElement('p');
+      aviso.className = 'ficha-interativo';
+      aviso.textContent = 'Interativo: role e toque nos sites';
+      figura.classList.add('ficha-com-aviso');
+      figura.append(aviso);
     });
   };
 
@@ -133,14 +188,45 @@
     if (controle) { f.dataset.rodizioVivo = ''; rodizios.push(controle); }
   });
 
+  // dica de clique: a mesma etiqueta postal "Clique aqui" dos selos da vitrine do início (vitrine.js),
+  // com o cursor desenhado que faz o gesto de clicar. Só decoração: a ficha inteira já é clicável.
+  // Na janela ampliada o CSS a esconde (.modal-conteudo .dica-clique).
+  const dicaDeClique = () => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svgEl = (tag, classe, attrs) => {
+      const e = document.createElementNS(NS, tag);
+      e.setAttribute('class', classe);
+      Object.keys(attrs).forEach((k) => e.setAttribute(k, attrs[k]));
+      return e;
+    };
+    const span = (classe, texto) => {
+      const e = document.createElement('span');
+      e.className = classe;
+      if (texto) e.textContent = texto;
+      return e;
+    };
+    const dica = span('dica-clique');
+    dica.setAttribute('aria-hidden', 'true');
+    const canhoto = span('dica-clique-canhoto');
+    const svg = svgEl('svg', 'dica-clique-icone', { viewBox: '0 0 28 28', focusable: 'false' });
+    svg.append(
+      svgEl('circle', 'dica-clique-anel', { cx: '8', cy: '8', r: '6' }),
+      svgEl('path', 'dica-clique-cursor', { d: 'M8 6v15l4-3.5 2.8 6.5 2.8-1.2-2.8-6.4H20z' })
+    );
+    canhoto.append(svg);
+    dica.append(canhoto, span('dica-clique-texto', 'Clique aqui'));
+    return dica;
+  };
+  document.querySelectorAll('.ficha[data-ampliar]').forEach((ficha) => {
+    if (!ficha.querySelector(':scope > .dica-clique')) ficha.append(dicaDeClique());
+  });
+
   ligar(document);
   document.addEventListener('selo:aberto', (evento) => {
     const copia = evento.detail.copia;
     rodizios.forEach((c) => c(true));
-    // a cópia vem com as telas do momento do clique: o rodízio recomeça do zero nela
-    copia.querySelectorAll('figure[data-rodizio]').forEach((f) => {
-      if (rodizio(f)) f.dataset.rodizioVivo = '';
-    });
+    // a cópia vem com as telas do momento do clique: na janela, cada celular toca um vídeo só
+    copia.querySelectorAll('figure[data-rodizio]').forEach(videoUnico);
     fichaAmpliada(copia);
     ligar(copia);
   });

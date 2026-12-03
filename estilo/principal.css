@@ -2448,3 +2448,40 @@ body.modal-aberto { overflow: hidden; }
     -webkit-user-drag: none;
 }
 .rodizio-slide video.rodizio-aguarda { opacity: 0; }
+
+/* ================= fichas da equipe: dica, vídeo e sites na ficha ampliada (03/12/2026) ================= */
+/* dica "Clique aqui": a mesma etiqueta postal dos selos da vitrine, colada no canto de cima à direita da ficha,
+   acima da faixa colorida (criada pelo ficha-midia.js; some na janela ampliada) */
+.ficha > .dica-clique {
+    position: absolute; top: 8px; right: 4px; z-index: 3;
+    display: flex; align-items: stretch;
+    background: var(--cor-papel); color: var(--cor-texto);
+    border: 1px solid var(--cor-texto); border-radius: var(--raio-pequeno);
+    box-shadow: var(--sombra-leve);
+    transform: rotate(-3deg); transform-origin: 100% 50%;
+    pointer-events: none;
+    animation: dica-etiqueta 3.6s var(--ease-saida) infinite;
+}
+@media (prefers-reduced-motion: reduce) { .ficha > .dica-clique { animation: none; } }
+/* tablet e PC: a medalha cresce (140 px) e sobe acima da faixa; a etiqueta fica à esquerda dela */
+@media (min-width: 768px) { .ficha > .dica-clique { right: 150px; } }
+
+/* Ana ampliada: a capa parada fica por baixo e o vídeo aparece quando o primeiro quadro toca */
+.ficha-celular-tela video.ficha-video-aguarda { opacity: 0; }
+
+/* Dominique ampliada: a imagem do site fica à vista até o site de verdade carregar por cima */
+.ficha-celular-tela iframe { transition: opacity .3s var(--ease-saida); }
+.ficha-celular-tela iframe.ficha-site-carregando { opacity: 0; pointer-events: none; }
+
+/* aviso perto dos celulares: as telas são os sites de verdade */
+.ficha-celulares.ficha-com-aviso { padding-bottom: 58px; }
+.ficha-interativo {
+    position: absolute; left: 50%; bottom: 12px; z-index: 3;
+    translate: -50% 0;
+    margin: 0; padding: 5px 12px;
+    background-color: var(--campo-amarelo); color: var(--cor-texto);
+    border: 1px solid var(--cor-texto); border-radius: var(--raio-pequeno);
+    font-size: var(--t-rotulo); font-weight: 700; line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: var(--sombra-leve);
+}

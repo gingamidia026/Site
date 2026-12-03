@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://ginga-medicao-caixa.ginga-midia.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; frame-src 'self' https://www.advogadasabrina.com.br; connect-src https://ginga-medicao-caixa.ginga-midia.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -35,7 +35,7 @@
     <link rel="preload" href="../estilo/fontes/ArchivoCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../estilo/fontes/ArchivoExtraCondensed-Black.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../estilo/landing.css">
-    <link rel="stylesheet" href="../estilo/fichas.css?v=20261203a">
+    <link rel="stylesheet" href="../estilo/fichas.css?v=20261203b">
     <link rel="stylesheet" href="estilo.css">
     <link rel="stylesheet" href="../estilo/rodape.css">
     <link rel="stylesheet" href="../estilo/cookies.css?v=20261130b">
@@ -191,7 +191,7 @@
             <p class="texto-largo">Você conversa com a Ana e com a Dominique, da equipe da Ginga, do primeiro contato ao resumo da semana.</p>
 
             <div class="fichas-equipe">
-            <article class="ficha ficha-vermelho">
+            <article class="ficha ficha-vermelho" data-ampliar>
                 <header class="ficha-topo">
                     <span class="ficha-tag">Ginga Mídia</span>
                     <h3 class="ficha-nome fonte-titulo">Ana Damaceno</h3>
@@ -204,10 +204,10 @@
                     <!-- Trabalhos reais de clientes, com autorização confirmada por Dominique (25/11 e 30/11/2026).
                          Quando a foto da Ana chegar, ela entra aqui e o vídeo passa para a coluna lateral. -->
                     <figure class="ficha-foto ficha-celulares" data-rodizio="saborizze" data-pasta="../Imagens/Vitrine%20do%20hero%20-%20interna/">
-                            <div class="ficha-celular ficha-celular-esquerdo"><span class="ficha-celular-ilha" aria-hidden="true"></span><div class="ficha-celular-tela"><img data-video="../Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-processo.mp4" src="../Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-processo.webp" alt="Vídeo vertical da Saborizze em quatro passos: preparo com queijo na balança, forno, ultracongelamento e selagem das marmitas" width="540" height="960" loading="lazy"></div></div>
-                            <div class="ficha-celular ficha-celular-direito"><span class="ficha-celular-ilha" aria-hidden="true"></span><div class="ficha-celular-tela"><img data-video="../Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-molho.mp4" src="../Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-molho.webp" alt="Concha despejando molho de carne sobre o nhoque na marmita, vídeo para a Saborizze" width="540" height="960" loading="lazy"></div></div>
-                            <figcaption class="ficha-legenda">Vídeos e fotos · Saborizze</figcaption>
-                        </figure>
+                        <div class="ficha-celular ficha-celular-esquerdo"><span class="ficha-celular-ilha" aria-hidden="true"></span><div class="ficha-celular-tela"><img data-video="../Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-processo.mp4" src="../Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-processo.webp" alt="Vídeo vertical da Saborizze em quatro passos: preparo com queijo na balança, forno, ultracongelamento e selagem das marmitas" width="540" height="960" loading="lazy"></div></div>
+                        <div class="ficha-celular ficha-celular-direito"><span class="ficha-celular-ilha" aria-hidden="true"></span><div class="ficha-celular-tela"><img data-video="../Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-molho.mp4" src="../Imagens/Vitrine%20do%20hero%20-%20interna/video-saborizze-molho.webp" alt="Concha despejando molho de carne sobre o nhoque na marmita, vídeo para a Saborizze" width="540" height="960" loading="lazy"></div></div>
+                        <figcaption class="ficha-legenda">Vídeos e fotos · Saborizze</figcaption>
+                    </figure>
 
                     <div class="ficha-lado">
                     <div class="ficha-mini ficha-mini-alta">
@@ -227,6 +227,15 @@
 
                 <p class="ficha-texto">Cuida da imagem da sua empresa: filmagens, fotos, vídeos e redes sociais. Conversa com você do primeiro contato à entrega.</p>
 
+            <button class="ver-mais" type="button" aria-haspopup="dialog" aria-label="Ver mais sobre Ana Damaceno">Ver mais</button>
+
+            <div class="selo-mais" hidden>
+                <h4 class="ficha-lista-titulo">Tudo o que a Ana faz</h4>
+                <ul class="ficha-lista"><li>Filmagens para empresas</li><li>Fotos de produto</li><li>Cobertura de eventos</li><li>Reels e vídeos curtos</li><li>Edição de vídeo</li><li>Roteiro e direção de gravação</li><li>Calendário de publicações</li><li>Legendas e textos das redes</li><li>Gestão do Instagram</li><li>Fotos da equipe e do espaço do cliente</li></ul>
+                <p>Fale direto com a Ana pelo WhatsApp.</p>
+                <a class="botao botao-principal" href="https://wa.me/5516996076565?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20falar%20com%20Ana%20Damaceno." target="_blank" rel="noopener">Falar no WhatsApp</a>
+            </div>
+
                 <footer class="ficha-rodape">
                     <span class="ficha-regiao">Araraquara · SP</span>
                     <span class="ficha-marca" aria-hidden="true">Ginga<small>Mídia</small></span>
@@ -235,7 +244,7 @@
                 </footer>
             </article>
 
-            <article class="ficha ficha-laranja">
+            <article class="ficha ficha-laranja" data-ampliar>
                 <header class="ficha-topo">
                     <span class="ficha-tag">Ginga Mídia</span>
                     <h3 class="ficha-nome fonte-titulo">Dominique Oliveira</h3>
@@ -248,10 +257,10 @@
                     <!-- Trabalho real da cliente Sabrina Conrado, com autorização confirmada por Dominique (25/11/2026).
                          Quando a foto da Dominique chegar, ela entra aqui e a tela do site passa para a coluna lateral. -->
                     <figure class="ficha-foto ficha-celulares">
-                            <div class="ficha-celular ficha-celular-esquerdo"><span class="ficha-celular-ilha" aria-hidden="true"></span><div class="ficha-celular-tela" data-ficha-site="https://www.advogadasabrina.com.br/"><img src="../Imagens/Vitrine%20do%20hero%20-%20interna/site-sabrina-celular.webp" alt="Site da advogada Sabrina Conrado aberto no celular" width="390" height="844" loading="lazy"></div></div>
-                            <div class="ficha-celular ficha-celular-direito"><span class="ficha-celular-ilha" aria-hidden="true"></span><div class="ficha-celular-tela" data-ficha-site="../"><img src="../Imagens/Vitrine%20do%20hero%20-%20interna/site-ginga-celular.webp" alt="Site da Ginga Mídia aberto no celular" width="390" height="844" loading="lazy"></div></div>
-                            <figcaption class="ficha-legenda">Sites · Sabrina e Ginga</figcaption>
-                        </figure>
+                        <div class="ficha-celular ficha-celular-esquerdo"><span class="ficha-celular-ilha" aria-hidden="true"></span><div class="ficha-celular-tela" data-ficha-site="https://www.advogadasabrina.com.br/"><img src="../Imagens/Vitrine%20do%20hero%20-%20interna/site-sabrina-celular.webp" alt="Site da advogada Sabrina Conrado aberto no celular" width="390" height="844" loading="lazy"></div></div>
+                        <div class="ficha-celular ficha-celular-direito"><span class="ficha-celular-ilha" aria-hidden="true"></span><div class="ficha-celular-tela" data-ficha-site="../"><img src="../Imagens/Vitrine%20do%20hero%20-%20interna/site-ginga-celular.webp" alt="Site da Ginga Mídia aberto no celular" width="390" height="844" loading="lazy"></div></div>
+                        <figcaption class="ficha-legenda">Sites · Sabrina e Ginga</figcaption>
+                    </figure>
 
                     <div class="ficha-lado">
                     <div class="ficha-mini ficha-mini-larga">
@@ -261,22 +270,31 @@
                     <div class="ficha-mini">
                         <span class="ficha-rotulo">Anúncios</span>
                         <!-- Google Ads da Sabrina, 28/07 a 31/08/2025, lido em 25/11/2026: cliques por semana (39, 68, 41, 101 e 110), os mesmos números da vitrine do início -->
-                            <div class="ficha-mini-img"><div class="ficha-grafico">
-                                <svg viewBox="0 0 100 48" preserveAspectRatio="none" role="img" aria-label="Cliques por semana: 39, 68, 41, 101 e 110"><rect x="4" y="31.8" width="13" height="14.2" data-semana="28/07" data-cliques="39"><title>Semana de 28/07: 39 cliques</title></rect><rect x="23" y="21.3" width="13" height="24.7" data-semana="04/08" data-cliques="68"><title>Semana de 04/08: 68 cliques</title></rect><rect x="42" y="31.1" width="13" height="14.9" data-semana="11/08" data-cliques="41"><title>Semana de 11/08: 41 cliques</title></rect><rect x="61" y="9.3" width="13" height="36.7" data-semana="18/08" data-cliques="101"><title>Semana de 18/08: 101 cliques</title></rect><rect class="destaque" x="80" y="6.0" width="13" height="40.0" data-semana="25/08" data-cliques="110"><title>Semana de 25/08: 110 cliques</title></rect><line x1="0" y1="47" x2="100" y2="47"/></svg>
-                                <p class="ficha-numeros"><strong>De 39 para 110</strong> cliques por semana, de pessoas interessadas</p>
-                                <p class="ficha-grafico-detalhe" aria-live="polite" hidden>Toque numa barra para ver a semana</p>
-                            </div></div>
+                        <div class="ficha-mini-img"><div class="ficha-grafico">
+                            <svg viewBox="0 0 100 48" preserveAspectRatio="none" role="img" aria-label="Cliques por semana: 39, 68, 41, 101 e 110"><rect x="4" y="31.8" width="13" height="14.2" data-semana="28/07" data-cliques="39"><title>Semana de 28/07: 39 cliques</title></rect><rect x="23" y="21.3" width="13" height="24.7" data-semana="04/08" data-cliques="68"><title>Semana de 04/08: 68 cliques</title></rect><rect x="42" y="31.1" width="13" height="14.9" data-semana="11/08" data-cliques="41"><title>Semana de 11/08: 41 cliques</title></rect><rect x="61" y="9.3" width="13" height="36.7" data-semana="18/08" data-cliques="101"><title>Semana de 18/08: 101 cliques</title></rect><rect class="destaque" x="80" y="6.0" width="13" height="40.0" data-semana="25/08" data-cliques="110"><title>Semana de 25/08: 110 cliques</title></rect><line x1="0" y1="47" x2="100" y2="47"/></svg>
+                            <p class="ficha-numeros"><strong>De 39 para 110</strong> cliques por semana, de pessoas interessadas</p>
+                            <p class="ficha-grafico-detalhe" aria-live="polite" hidden>Toque numa barra para ver a semana</p>
+                        </div></div>
                     </div>
                     <div class="ficha-mini">
                         <span class="ficha-rotulo">Medição</span>
                         <div class="ficha-mini-img"><div class="ficha-medida">
-                                <p class="ficha-numeros"><span>Cada clique custou, em média,</span><strong>R$ 1,48</strong><span>359 cliques em 5 semanas</span></p>
-                            </div></div>
+                            <p class="ficha-numeros"><span>Cada clique custou, em média,</span><strong>R$ 1,48</strong><span>359 cliques em 5 semanas</span></p>
+                        </div></div>
                     </div>
                     </div>
                 </div>
 
                 <p class="ficha-texto">Cuida de tudo que leva o cliente até a sua empresa: site, anúncios e medição dos resultados. Conversa com você do primeiro contato à entrega.</p>
+
+            <button class="ver-mais" type="button" aria-haspopup="dialog" aria-label="Ver mais sobre Dominique Oliveira">Ver mais</button>
+
+            <div class="selo-mais" hidden>
+                <h4 class="ficha-lista-titulo">Tudo o que a Dominique faz</h4>
+                <ul class="ficha-lista"><li>Sites e landing pages</li><li>Anúncios no Google</li><li>Anúncios no Meta (Instagram e Facebook)</li><li>Medição de resultados: de onde veio cada cliente</li><li>Contatos do WhatsApp medidos e classificados</li><li>Perfil da empresa no Google</li><li>Velocidade do site e posição no Google (SEO)</li><li>Automações com IA</li><li>Domínio, hospedagem e e-mail profissional</li><li>Relatórios de campanha</li></ul>
+                <p>Fale direto com a Dominique pelo WhatsApp.</p>
+                <a class="botao botao-principal" href="https://wa.me/5516996076565?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20falar%20com%20Dominique%20Oliveira." target="_blank" rel="noopener">Falar no WhatsApp</a>
+            </div>
 
                 <footer class="ficha-rodape">
                     <span class="ficha-regiao">Araraquara · SP</span>
@@ -419,7 +437,8 @@
     <script defer src="../whats-cor.js"></script>
     <script defer src="../landing-formulario.js"></script>
     <script defer src="../rodizio-midia.js?v=20261201a"></script>
-    <script defer src="../ficha-midia.js?v=20261201a"></script>
+    <script defer src="../ficha-midia.js?v=20261203a"></script>
+    <script defer src="../ficha-ampliar.js?v=20261203a"></script>
     <script defer src="../cookies.js?v=20261130c"></script>
     <script defer src="/coleta-ginga.js?v=20261130" data-cliente="ginga" data-consentimento="ginga" data-caixa="https://ginga-medicao-caixa.ginga-midia.workers.dev/coleta"></script>
 </body>
