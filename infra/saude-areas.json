@@ -154,15 +154,15 @@
         "Texto não aponta condição de saúde de quem lê"
       ],
       "confere": [
-        "Nome completo e número de inscrição no CRP em toda peça.",
+        "Nome completo, a palavra psicóloga ou psicólogo e o número de inscrição no CRP em toda peça.",
         "Só títulos e qualificações que o profissional possui.",
         "Só técnicas e práticas reconhecidas pela profissão.",
-        "Sem preço, cupom, sorteio ou promoção.",
+        "Sem preço como propaganda: nada de desconto, pacote promocional, valor acessível, cupom ou sorteio.",
         "Sem promessa de resultado e sem apelo sensacionalista.",
         "Nenhum paciente na imagem, depoimento ou caso clínico: o sigilo profissional vale também no anúncio.",
         "O texto não aponta a condição de saúde de quem lê. O Instagram e o Facebook recusam anúncio do tipo \"você tem ansiedade?\"."
       ],
-      "regras_fontes": "Fonte: Código de Ética Profissional do Psicólogo (Resolução CFP 010/2005), art. 20. Na dúvida, o profissional confirma com o CRP-06.",
+      "regras_fontes": "Fontes: Código de Ética Profissional do Psicólogo (Resolução CFP 010/2005), arts. 9º e 20, e Nota Técnica CFP nº 1/2022, sobre publicidade nas redes sociais. Na dúvida, o profissional confirma com o CRP-06.",
       "agendados_rotulo": "Primeiros atendimentos agendados",
       "ajuste_exemplo": "trocar a foto da sala de atendimento no anúncio, que trouxe só 1 conversa",
       "frente_nova_titulo": "Psicologia é frente nova na Ginga.",
@@ -220,30 +220,30 @@
         ["anota-rodape", "nome e CRN"]
       ],
       "conferencia": [
-        "Nome e número do CRN",
-        "Sem preço, pacote ou promoção",
+        "Profissão, nome e número do CRN",
+        "Sem preço, promoção ou sorteio",
         "Sem promessa de resultado nem de prazo",
         "Sem antes e depois",
         "Sem paciente na imagem",
         "Texto não aponta condição de quem lê"
       ],
       "confere": [
-        "Nome e número de inscrição no CRN em toda peça.",
-        "Sem foto de antes e depois de paciente. O Código de Ética e de Conduta do Nutricionista proíbe.",
+        "Profissão, nome e número de inscrição no CRN em toda peça.",
+        "Sem foto de antes e depois, de paciente ou do próprio profissional, mesmo com autorização. O Código de Ética e de Conduta do Nutricionista proíbe.",
         "Sem promessa de resultado nem de prazo, como perda de peso em tantos dias.",
         "Sem apelo sensacionalista e sem alimento ou suplemento apresentado como milagroso.",
-        "Preço, pacote e promoção só entram onde o conselho permite. Na dúvida, ficam fora da peça.",
-        "Paciente só aparece com autorização por escrito, guardada pelo consultório.",
+        "Sem valor da consulta, promoção ou sorteio como propaganda.",
+        "Paciente só aparece com autorização por escrito, guardada pelo consultório, e nunca para mostrar resultado.",
         "O texto não aponta característica de quem lê. O Instagram e o Facebook recusam anúncio do tipo \"você está acima do peso?\"."
       ],
-      "regras_fontes": "Fonte: Código de Ética e de Conduta do Nutricionista (Resolução CFN 599/2018). Na dúvida, o profissional confirma com o CRN-3.",
+      "regras_fontes": "Fonte: Código de Ética e de Conduta do Nutricionista (Resolução CFN 599/2018), arts. 21 e 56 a 58. O CFN aprovou um código novo (Resolução CFN 856/2026), que ainda não entrou em vigor; esta lista será revisada quando ele passar a valer. Na dúvida, o profissional confirma com o CRN-3.",
       "agendados_rotulo": "Consultas agendadas",
       "ajuste_exemplo": "trocar a foto do consultório no anúncio, que trouxe só 1 conversa",
       "frente_nova_titulo": "Nutrição é frente nova na Ginga.",
       "frente_nova_publico": "consultórios e clínicas de nutrição",
       "frente_nova_caso": "de consultório",
       "duvidas_extra": [
-        ["Posso mostrar o resultado dos meus pacientes?", "Foto de antes e depois não: o Código de Ética e de Conduta do Nutricionista proíbe. Na proposta, a Ginga mostra outras formas de divulgar o seu trabalho sem esse tipo de imagem."]
+        ["Posso mostrar o resultado dos meus pacientes?", "Foto de antes e depois não, mesmo com autorização do paciente: o Código de Ética e de Conduta do Nutricionista proíbe. Na proposta, a Ginga mostra outras formas de divulgar o seu trabalho sem esse tipo de imagem."]
       ]
     },
     {
@@ -251,14 +251,14 @@
       "publicada": false,
       "nome": "fisioterapia",
       "codigo": "fisioterapia",
-      "motivo": "Sem grupo de anúncios próprio: o Planejador não mostrou busca de dono de clínica para fisioterapia (só termos de paciente). Atendida por /saude/. Para publicar: preencher os campos como em psicologia e trocar publicada para true. Conselho: COFFITO e Crefito-3 (Resoluções COFFITO 424/2013 e 532/2021)."
+      "motivo": "Sem página própria por enquanto. Atendida por /saude/. Para publicar: preencher os campos como em psicologia e trocar publicada para true. Conselho: COFFITO e Crefito-3 (Resoluções COFFITO 424/2013 e 532/2021)."
     },
     {
       "slug": "dermatologia",
       "publicada": false,
       "nome": "dermatologia",
       "codigo": "dermatologia",
-      "motivo": "Sem grupo de anúncios próprio: sem busca de dono de clínica no Planejador; quem anuncia cai em \"marketing médico\". Atendida por /saude/. Para publicar: preencher os campos como em psicologia e trocar publicada para true. Conselho: CFM e Cremesp (Resolução CFM 2.336/2023); dermatologia é especialidade médica."
+      "motivo": "Sem página própria por enquanto. Atendida por /saude/. Para publicar: preencher os campos como em psicologia e trocar publicada para true. Conselho: CFM e Cremesp (Resolução CFM 2.336/2023); dermatologia é especialidade médica."
     }
   ]
 }
