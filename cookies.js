@@ -1,5 +1,5 @@
 // Aviso de privacidade · Ginga Mídia (LGPD).
-// O site não usa cookies de publicidade nem de perfil. O aviso explica a medição anônima de visitas e cliques
+// O aviso explica a medição de visitas e cliques e a tag do Google (tag-google.js, medição de anúncios)
 // e deixa recusar. A escolha fica só neste aparelho (localStorage, chave "ginga-medicao": "aceita" ou "recusada").
 // Contrato para o script de medição (feito à parte): só medir se window.GingaMedicao.permitida() for verdadeiro,
 // e escutar o evento "ginga:medicao" no document, que avisa quando a pessoa muda de ideia.
@@ -31,7 +31,7 @@
         aviso.hidden = true;
 
         var texto = document.createElement('p');
-        texto.append('Sem cookies de publicidade. Contamos visitas e cliques de forma anônima, para melhorar o site. ');
+        texto.append('Se você aceitar, contamos visitas e cliques para melhorar o site e medimos os nossos anúncios com o Google. Sem anúncios personalizados. ');
         var link = document.createElement('a');
         link.href = PAGINA_PRIVACIDADE;
         link.textContent = 'Privacidade';
