@@ -1,22 +1,19 @@
 // Tag do Google (Gerenciador de Tags GTM-T4J9W23F) · Ginga Mídia.
-// Pedido de Dominique Oliveira em 08/12/2026. Fica num arquivo próprio porque a política de segurança (CSP)
-// das páginas não aceita script escrito dentro do HTML.
-// LGPD: a tag só carrega depois que a pessoa toca em "Tudo bem" no aviso (cookies.js, chave "ginga-medicao").
-// Com "Não rastrear" ou Global Privacy Control ligado no navegador, nada carrega.
-// Modo de consentimento do Google: tudo negado por padrão; no aceite, libera medição e anúncios,
-// sem personalização de anúncios (remarketing), que pede consentimento de marketing separado.
+// Pedido de Dominique Oliveira em 08/12/2026: modo de consentimento avançado do Google.
+// Este arquivo roda ANTES do gtm.js (carregado logo abaixo no <head> de cada página, para o verificador do Google achar)
+// e fica num arquivo próprio porque a política de segurança (CSP) das páginas não aceita script escrito dentro do HTML.
+// Antes do aceite: tudo negado. A tag carrega, não grava cookies e só manda ao Google avisos sem identificação.
+// No "Tudo bem" do aviso (cookies.js, chave "ginga-medicao"): libera medição e anúncios, sem anúncios personalizados
+// (remarketing), que pedem consentimento de marketing separado. Recusar, "Não rastrear" ou Global Privacy Control: fica negado.
 (function () {
     'use strict';
-
-    var ID = 'GTM-T4J9W23F';
-    var carregada = false;
 
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
     window.gtag = window.gtag || gtag;
 
     var NEGADO = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
-    gtag('consent', 'default', NEGADO);
+    var LIBERADO = { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'granted' };
 
     var navegadorPedePrivacidade = function () {
         return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
@@ -24,23 +21,16 @@
     var aceita = function () {
         try { return localStorage.getItem('ginga-medicao') === 'aceita'; } catch (erro) { return false; }
     };
+    var liberar = function () { return aceita() && !navegadorPedePrivacidade(); };
 
-    var carregar = function () {
-        if (carregada || navegadorPedePrivacidade()) return;
-        carregada = true;
-        gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'granted' });
-        // trecho entregue pela Dominique
-        gtag('js', new Date());
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + ID;
-        document.head.appendChild(s);
-    };
+    gtag('consent', 'default', NEGADO);
+    gtag('set', 'ads_data_redaction', true);
+    if (liberar()) gtag('consent', 'update', LIBERADO);
 
-    if (aceita()) carregar();
-    document.addEventListener('ginga:medicao', function (e) {
-        var escolha = e.detail && e.detail.escolha;
-        if (escolha === 'aceita') carregar();
-        else if (carregada) gtag('consent', 'update', NEGADO);
+    // trecho entregue pela Dominique (o gtm.js vem na tag seguinte do HTML)
+    gtag('js', new Date());
+
+    document.addEventListener('ginga:medicao', function () {
+        gtag('consent', 'update', liberar() ? LIBERADO : NEGADO);
     });
 })();

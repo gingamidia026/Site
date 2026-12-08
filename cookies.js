@@ -31,7 +31,7 @@
         aviso.hidden = true;
 
         var texto = document.createElement('p');
-        texto.append('Se você aceitar, contamos visitas e cliques para melhorar o site e medimos os nossos anúncios com o Google. Sem anúncios personalizados. ');
+        texto.append('Usamos a tag do Google para medir os nossos anúncios: sem o seu aceite, ela não grava cookies e não identifica você. Se aceitar, contamos visitas e cliques e medimos os anúncios com cookies. Sem anúncios personalizados. ');
         var link = document.createElement('a');
         link.href = PAGINA_PRIVACIDADE;
         link.textContent = 'Privacidade';
