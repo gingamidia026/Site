@@ -53,7 +53,13 @@
 
         var numero = form.dataset.numero || numeroDaPagina();
         var url = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(montarTexto(form, nome, servico, mensagem));
-        window.open(url, '_blank', 'noopener');
+        // rota-whatsapp.js abre o WhatsApp pela rota da caixa, avisa o Google (formulario_enviado) e leva esta aba a /obrigado/;
+        // sem ele (bloqueado ou fora do ar), abre o WhatsApp direto, como antes
+        if (window.GingaRota) {
+            window.GingaRota.enviarFormulario({ url: url, botao: form.id === 'formJanela' ? '' : 'formulario', codigo: form.dataset.codigo });
+        } else {
+            window.open(url, '_blank', 'noopener');
+        }
     };
     formBloco.addEventListener('submit', enviarFormulario);
 

@@ -68,7 +68,13 @@ const enviarFormulario = (e) => {
     (mensagem ? `Sobre meu negócio: ${mensagem}` : '');
 
   const url = 'https://wa.me/5516996076565?text=' + encodeURIComponent(texto);
-  window.open(url, '_blank', 'noopener');
+  // rota-whatsapp.js abre o WhatsApp pela rota da caixa, avisa o Google (formulario_enviado) e leva esta aba a /obrigado/;
+  // sem ele (bloqueado ou fora do ar), abre o WhatsApp direto, como antes
+  if (window.GingaRota) {
+    window.GingaRota.enviarFormulario({ url, botao: form.id === 'formJanela' ? '' : 'formulario' });
+  } else {
+    window.open(url, '_blank', 'noopener');
+  }
 };
 form.addEventListener('submit', enviarFormulario);
 
