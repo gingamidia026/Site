@@ -1,4 +1,4 @@
-// Rota do WhatsApp e eventos de conversão do site da Ginga Mídia (início, /odonto/ e /estetica/).
+// Rota do WhatsApp e eventos de conversão do site da Ginga Mídia (início, /odonto/, /estetica/ e /saude/).
 // Pedido de Dominique Oliveira em 08/12/2026. Método e motivos: skill trafego-pago, references/rota-whatsapp.md.
 //
 // O que faz:
@@ -197,6 +197,9 @@
             var p = caminhoDaPagina();
             if (p.indexOf('/odonto') === 0) return 'odonto';
             if (p.indexOf('/estetica') === 0) return 'estetica';
+            // /saude/ e /saude/<área>/ (páginas geradas por infra/gerar-saude.py): saude ou saude-<área>
+            var saude = /^\/saude(?:\/([a-z0-9-]{1,30}))?\/?$/.exec(p);
+            if (saude) return saude[1] ? 'saude-' + saude[1] : 'saude';
             return 'inicio';
         };
 

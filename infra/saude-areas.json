@@ -1,0 +1,264 @@
+{
+  "_leia": "Dados das páginas de destino da saúde (campanha de pesquisa do Google da Ginga). Rode: python3 infra/gerar-saude.py. Cada área com publicada=true vira saude/<slug>/index.html; a de slug vazio vira saude/index.html. Campo faltando vira o marcador [FALTA: campo] visível na página e aviso no terminal. Textos em registro formal, sem número, depoimento, resultado nem cliente inventado.",
+  "comum": {
+    "numero_whatsapp": "5516996076565",
+    "cidade": "Araraquara",
+    "base": "https://gingamidia.com",
+    "duvidas": [
+      ["Quanto custa?", "Depende do que a clínica ou o consultório precisa: só anúncio, anúncio com gravação, ou também site e redes. Você recebe a proposta por escrito, com o valor do serviço e a verba sugerida de anúncio separados, antes de decidir. Pedir a proposta não custa nada e não obriga a nada. Se você fechar, o 1º mês do serviço da Ginga sai pela metade do preço."],
+      ["Como eu sei que a conversa veio do anúncio?", "O link do anúncio abre o WhatsApp com um código na mensagem. A Ginga conta as mensagens com esse código e manda a lista. Quem atende só marca quem veio."],
+      ["Vocês garantem pacientes?", "Não prometemos número de pacientes. Combinamos como reconhecer as conversas que chegam pelo anúncio, e a clínica ou o consultório confirma quais viraram atendimento."],
+      ["Preciso parar o atendimento para gravar?", "Não. A gravação é marcada num horário que não atrapalha a agenda."],
+      ["Vou ter que mexer em anúncio ou em planilha?", "Não. A Ginga cuida dos anúncios e do resumo. Você aprova as peças pelo WhatsApp e marca na lista da semana quem veio."],
+      ["Posso ver trabalhos da Ginga?", "Pode. Peça pelo WhatsApp e mandamos exemplos de fotos, vídeos e anúncios feitos para empresas de Araraquara."]
+    ]
+  },
+  "areas": [
+    {
+      "slug": "",
+      "publicada": true,
+      "nome": "saúde em geral",
+      "codigo": "saude",
+      "seo_titulo": "Anúncios, fotos e vídeos para clínica de saúde em Araraquara",
+      "seo_descricao": "Anúncios no Google e no Instagram, fotos e vídeos para clínica médica, de fisioterapia, de dermatologia e outras áreas da saúde em Araraquara. A Ginga grava na clínica, mostra cada peça antes de publicar e manda a proposta por escrito pelo WhatsApp.",
+      "og_descricao": "A Ginga grava na sua clínica ou consultório de saúde, cuida dos anúncios e mostra cada peça para você aprovar antes de publicar. Peça a proposta por escrito pelo WhatsApp.",
+      "h1": "Anúncios, fotos e vídeos para a sua clínica ou consultório de saúde",
+      "area_de": "de saúde",
+      "mensagem_whats": "Olá! Tenho uma clínica ou consultório na área da saúde e quero uma proposta da Ginga.",
+      "origem_form": "página de clínicas de saúde",
+      "placeholder_form": "Ex.: clínica com médicos e fisioterapeutas em Araraquara, que quer divulgar a equipe e o espaço.",
+      "dores_titulo": "Se algum destes pontos é o seu",
+      "dores": [
+        "A clínica reúne profissionais de conselhos diferentes e ninguém sabe ao certo quais regras valem para cada anúncio.",
+        "O site não apresenta a equipe, as especialidades e a forma de agendar no mesmo lugar.",
+        "Faltam fotos e vídeos da clínica, da equipe e do espaço de atendimento.",
+        "Chegam mensagens pelo WhatsApp e a recepção não sabe quais vieram do anúncio, do Instagram ou do Google."
+      ],
+      "ginga_faz": [
+        "Planeja o roteiro com você e grava fotos e vídeos da clínica, da equipe e do espaço, em horário combinado.",
+        "Cria os anúncios no Google e no Instagram: público, imagens e textos, conferidos pela regra do conselho de quem atende.",
+        "Faz o site, com a equipe, as especialidades registradas, o endereço, o horário e o botão de WhatsApp.",
+        "Acompanha os anúncios toda semana e combina os ajustes com você.",
+        "Reconhece as conversas que chegam pelo anúncio (o link leva um código para o WhatsApp) e manda o resumo da semana.",
+        "Se a clínica precisar, cuida também das redes sociais."
+      ],
+      "quem_faz_titulo": "A clínica faz",
+      "clinica_faz": [
+        "Conta quais atendimentos quer divulgar e quem faz cada um.",
+        "Recebe a equipe para a gravação.",
+        "Aprova cada peça antes de publicar, por uma mensagem no WhatsApp: \"aprovado\" ou o ajuste que você quer, pode ser por áudio.",
+        "Define quanto quer investir em anúncio. Essa verba é paga direto ao Google e ao Instagram e fica separada do serviço da Ginga.",
+        "Responde o WhatsApp. Uma vez por semana, a recepção marca na lista que a Ginga manda quem veio e quem não veio."
+      ],
+      "regras_titulo": "Publicidade de saúde tem regra. Nós trabalhamos com ela.",
+      "regras_intro": "Em clínica com vários profissionais, a regra muda conforme quem atende. Por isso a primeira pergunta da Ginga é quem faz cada atendimento. Cada peça passa por uma lista de conferência antes de chegar até você, e nada é publicado sem a sua aprovação.",
+      "conselhos": [
+        ["Médico, inclusive dermatologista", "CFM e Cremesp"],
+        ["Fisioterapeuta", "COFFITO e Crefito-3"],
+        ["Psicólogo", "CFP e CRP-06"],
+        ["Nutricionista", "CFN e CRN-3"],
+        ["Enfermeiro", "Cofen e Coren-SP"],
+        ["Dentista", "CFO e CRO-SP"]
+      ],
+      "peca_chamada": "Clínica de saúde em Araraquara",
+      "peca_acao": "Agende o seu atendimento pelo WhatsApp",
+      "peca_rodape": "Nome Sobrenome · Profissão · Conselho e número · Responsável técnico",
+      "anotacoes": [
+        ["anota-desenho", "sem procedimento na imagem"],
+        ["anota-chamada", "sem promessa"],
+        ["anota-acao", "sem preço, pacote ou promoção"],
+        ["anota-rodape", "profissão e número do conselho"]
+      ],
+      "conferencia": [
+        "Quem atende: a regra é a do conselho dele",
+        "Nome, profissão e número do conselho",
+        "Sem preço, pacote ou promoção",
+        "Sem promessa de resultado",
+        "Sem procedimento na imagem",
+        "Sem paciente na imagem",
+        "Texto não aponta condição de saúde de quem lê"
+      ],
+      "confere": [
+        "Nome, profissão e número de inscrição de quem atende. Em clínica, também o responsável técnico.",
+        "Sem promessa de resultado e sem apelo sensacionalista.",
+        "Preço, pacote e promoção só entram onde o conselho de quem atende permite. Na dúvida, ficam fora da peça.",
+        "Antes e depois só do jeito que o conselho de quem atende permite. Na dúvida, não entra.",
+        "Paciente só aparece com autorização por escrito, guardada pela clínica.",
+        "Especialidade só se estiver registrada no conselho.",
+        "O texto não aponta a condição de saúde de quem lê. O Instagram e o Facebook recusam anúncio do tipo \"você tem dor nas costas?\"."
+      ],
+      "regras_fontes": "Fontes: Resolução CFM 2.336/2023, Resoluções COFFITO 424/2013 e 532/2021, Resolução Cofen 554/2017, Código de Ética Profissional do Psicólogo (Resolução CFP 010/2005), Resolução CFN 599/2018 e Resolução CFO 196/2019. Na dúvida, a clínica confirma com o conselho regional de cada profissional.",
+      "agendados_rotulo": "Atendimentos agendados",
+      "ajuste_exemplo": "trocar a foto do anúncio de fisioterapia, que trouxe só 1 conversa",
+      "frente_nova_titulo": "Clínica de saúde é frente nova na Ginga.",
+      "frente_nova_publico": "clínicas e consultórios de saúde",
+      "frente_nova_caso": "de clínica",
+      "duvidas_extra": [
+        ["Cada profissional da clínica tem uma regra diferente?", "Tem: vale a do conselho de cada um. A Ginga pergunta quem faz cada atendimento e confere a peça pela regra desse profissional."]
+      ]
+    },
+    {
+      "slug": "psicologia",
+      "publicada": true,
+      "nome": "psicologia",
+      "codigo": "psicologia",
+      "seo_titulo": "Anúncios, fotos e vídeos para clínica de psicologia em Araraquara",
+      "seo_descricao": "Anúncios no Google e no Instagram, fotos e vídeos para consultório e clínica de psicologia em Araraquara. A Ginga grava no consultório, confere cada peça pelo Código de Ética e manda a proposta por escrito pelo WhatsApp.",
+      "og_descricao": "A Ginga grava no seu consultório ou clínica de psicologia, cuida dos anúncios dentro das regras do CRP e mostra cada peça para você aprovar antes de publicar.",
+      "h1": "Anúncios, fotos e vídeos para o seu consultório ou clínica de psicologia",
+      "area_de": "de psicologia",
+      "mensagem_whats": "Olá! Tenho um consultório ou clínica de psicologia e quero uma proposta da Ginga.",
+      "origem_form": "página de psicologia",
+      "placeholder_form": "Ex.: consultório com duas psicólogas em Araraquara, que quer apresentar o espaço e a equipe.",
+      "dores_titulo": "Se algum destes pontos é o seu",
+      "dores": [
+        "Você quer anunciar e não tem certeza do que o Conselho Regional de Psicologia permite escrever em um anúncio.",
+        "O consultório não tem site, ou o site não traz endereço, horário e forma de agendar no mesmo lugar.",
+        "As fotos da sala de atendimento e do profissional estão desatualizadas, ou ainda não existem.",
+        "Chegam mensagens pelo WhatsApp e ninguém sabe quais vieram do anúncio, do Instagram ou do Google."
+      ],
+      "ginga_faz": [
+        "Planeja o roteiro com você e grava fotos e vídeos do consultório e do profissional, sem paciente na imagem, em horário combinado.",
+        "Cria os anúncios no Google e no Instagram: público, imagens e textos conferidos pelo Código de Ética Profissional do Psicólogo.",
+        "Faz o site, com endereço, horário, formas de atendimento (presencial ou online, conforme o seu) e o botão de WhatsApp.",
+        "Acompanha os anúncios toda semana e combina os ajustes com você.",
+        "Reconhece as conversas que chegam pelo anúncio (o link leva um código para o WhatsApp) e manda o resumo da semana.",
+        "Se o consultório precisar, cuida também das redes sociais."
+      ],
+      "quem_faz_titulo": "O consultório faz",
+      "clinica_faz": [
+        "Conta quais atendimentos quer divulgar, dentro do que o seu registro permite.",
+        "Recebe a equipe para a gravação, em horário sem paciente na sala.",
+        "Aprova cada peça antes de publicar, por uma mensagem no WhatsApp: \"aprovado\" ou o ajuste que você quer, pode ser por áudio.",
+        "Define quanto quer investir em anúncio. Essa verba é paga direto ao Google e ao Instagram e fica separada do serviço da Ginga.",
+        "Responde o WhatsApp. Uma vez por semana, marca na lista que a Ginga manda quem veio e quem não veio."
+      ],
+      "regras_titulo": "Publicidade de psicologia tem regra. Nós trabalhamos com ela.",
+      "regras_intro": "Quem responde ao conselho é o psicólogo. Por isso cada peça passa por uma lista de conferência antes de chegar até você, e nada é publicado sem a sua aprovação.",
+      "peca_chamada": "Psicologia em Araraquara",
+      "peca_acao": "Agende o seu primeiro atendimento pelo WhatsApp",
+      "peca_rodape": "Nome Sobrenome · Psicóloga · CRP 06/00000",
+      "anotacoes": [
+        ["anota-desenho", "sem paciente na imagem"],
+        ["anota-chamada", "sem promessa"],
+        ["anota-acao", "sem preço e sem promoção"],
+        ["anota-rodape", "nome e CRP"]
+      ],
+      "conferencia": [
+        "Nome completo e número do CRP",
+        "Só títulos que o profissional possui",
+        "Sem preço, cupom ou promoção",
+        "Sem promessa de resultado",
+        "Sem paciente na imagem",
+        "Sem depoimento nem caso de paciente",
+        "Texto não aponta condição de saúde de quem lê"
+      ],
+      "confere": [
+        "Nome completo e número de inscrição no CRP em toda peça.",
+        "Só títulos e qualificações que o profissional possui.",
+        "Só técnicas e práticas reconhecidas pela profissão.",
+        "Sem preço, cupom, sorteio ou promoção.",
+        "Sem promessa de resultado e sem apelo sensacionalista.",
+        "Nenhum paciente na imagem, depoimento ou caso clínico: o sigilo profissional vale também no anúncio.",
+        "O texto não aponta a condição de saúde de quem lê. O Instagram e o Facebook recusam anúncio do tipo \"você tem ansiedade?\"."
+      ],
+      "regras_fontes": "Fonte: Código de Ética Profissional do Psicólogo (Resolução CFP 010/2005), art. 20. Na dúvida, o profissional confirma com o CRP-06.",
+      "agendados_rotulo": "Primeiros atendimentos agendados",
+      "ajuste_exemplo": "trocar a foto da sala de atendimento no anúncio, que trouxe só 1 conversa",
+      "frente_nova_titulo": "Psicologia é frente nova na Ginga.",
+      "frente_nova_publico": "consultórios e clínicas de psicologia",
+      "frente_nova_caso": "de consultório",
+      "duvidas_extra": [
+        ["A Ginga terá acesso ao que é dito nos atendimentos?", "Não. O trabalho da Ginga fica na divulgação. Nada do que é dito em atendimento passa por nós, e o sigilo continua sendo do profissional."]
+      ]
+    },
+    {
+      "slug": "nutricao",
+      "publicada": true,
+      "nome": "nutrição",
+      "codigo": "nutricao",
+      "seo_titulo": "Anúncios, fotos e vídeos para clínica de nutrição em Araraquara",
+      "seo_descricao": "Anúncios no Google e no Instagram, fotos e vídeos para consultório e clínica de nutrição em Araraquara. A Ginga grava no consultório, confere cada peça pela regra do CRN e manda a proposta por escrito pelo WhatsApp.",
+      "og_descricao": "A Ginga grava no seu consultório ou clínica de nutrição, cuida dos anúncios dentro das regras do CRN e mostra cada peça para você aprovar antes de publicar.",
+      "h1": "Anúncios, fotos e vídeos para o seu consultório ou clínica de nutrição",
+      "area_de": "de nutrição",
+      "mensagem_whats": "Olá! Tenho um consultório ou clínica de nutrição e quero uma proposta da Ginga.",
+      "origem_form": "página de nutrição",
+      "placeholder_form": "Ex.: consultório de nutrição em Araraquara, que quer divulgar o atendimento e o espaço.",
+      "dores_titulo": "Se algum destes pontos é o seu",
+      "dores": [
+        "Você quer divulgar o consultório e não sabe até onde o CRN permite ir no anúncio e nas redes.",
+        "O site não existe, ou não traz os tipos de atendimento, o endereço e o horário no mesmo lugar.",
+        "As fotos do consultório e do profissional estão desatualizadas, ou ainda não foram feitas.",
+        "O Instagram tem conteúdo, mas você não sabe quais mensagens do WhatsApp vieram dele."
+      ],
+      "ginga_faz": [
+        "Planeja o roteiro com você e grava fotos e vídeos do consultório e do profissional, em horário combinado.",
+        "Cria os anúncios no Google e no Instagram: público, imagens e textos conferidos pela regra do Conselho Federal de Nutricionistas.",
+        "Faz o site, com os tipos de atendimento, endereço, horário e o botão de WhatsApp.",
+        "Acompanha os anúncios toda semana e combina os ajustes com você.",
+        "Reconhece as conversas que chegam pelo anúncio (o link leva um código para o WhatsApp) e manda o resumo da semana.",
+        "Se o consultório precisar, cuida também das redes sociais."
+      ],
+      "quem_faz_titulo": "O consultório faz",
+      "clinica_faz": [
+        "Conta quais atendimentos quer divulgar e o que a sua inscrição no CRN permite anunciar.",
+        "Recebe a equipe para a gravação.",
+        "Aprova cada peça antes de publicar, por uma mensagem no WhatsApp: \"aprovado\" ou o ajuste que você quer, pode ser por áudio.",
+        "Define quanto quer investir em anúncio. Essa verba é paga direto ao Google e ao Instagram e fica separada do serviço da Ginga.",
+        "Responde o WhatsApp. Uma vez por semana, marca na lista que a Ginga manda quem veio e quem não veio."
+      ],
+      "regras_titulo": "Publicidade de nutrição tem regra. Nós trabalhamos com ela.",
+      "regras_intro": "Quem responde ao conselho é o nutricionista. Por isso cada peça passa por uma lista de conferência antes de chegar até você, e nada é publicado sem a sua aprovação.",
+      "peca_chamada": "Nutrição em Araraquara",
+      "peca_acao": "Agende a sua consulta pelo WhatsApp",
+      "peca_rodape": "Nome Sobrenome · Nutricionista · CRN-3 00000",
+      "anotacoes": [
+        ["anota-desenho", "sem paciente na imagem"],
+        ["anota-chamada", "sem promessa"],
+        ["anota-acao", "sem preço e sem promoção"],
+        ["anota-rodape", "nome e CRN"]
+      ],
+      "conferencia": [
+        "Nome e número do CRN",
+        "Sem preço, pacote ou promoção",
+        "Sem promessa de resultado nem de prazo",
+        "Sem antes e depois",
+        "Sem paciente na imagem",
+        "Texto não aponta condição de quem lê"
+      ],
+      "confere": [
+        "Nome e número de inscrição no CRN em toda peça.",
+        "Sem foto de antes e depois de paciente. O Código de Ética e de Conduta do Nutricionista proíbe.",
+        "Sem promessa de resultado nem de prazo, como perda de peso em tantos dias.",
+        "Sem apelo sensacionalista e sem alimento ou suplemento apresentado como milagroso.",
+        "Preço, pacote e promoção só entram onde o conselho permite. Na dúvida, ficam fora da peça.",
+        "Paciente só aparece com autorização por escrito, guardada pelo consultório.",
+        "O texto não aponta característica de quem lê. O Instagram e o Facebook recusam anúncio do tipo \"você está acima do peso?\"."
+      ],
+      "regras_fontes": "Fonte: Código de Ética e de Conduta do Nutricionista (Resolução CFN 599/2018). Na dúvida, o profissional confirma com o CRN-3.",
+      "agendados_rotulo": "Consultas agendadas",
+      "ajuste_exemplo": "trocar a foto do consultório no anúncio, que trouxe só 1 conversa",
+      "frente_nova_titulo": "Nutrição é frente nova na Ginga.",
+      "frente_nova_publico": "consultórios e clínicas de nutrição",
+      "frente_nova_caso": "de consultório",
+      "duvidas_extra": [
+        ["Posso mostrar o resultado dos meus pacientes?", "Foto de antes e depois não: o Código de Ética e de Conduta do Nutricionista proíbe. Na proposta, a Ginga mostra outras formas de divulgar o seu trabalho sem esse tipo de imagem."]
+      ]
+    },
+    {
+      "slug": "fisioterapia",
+      "publicada": false,
+      "nome": "fisioterapia",
+      "codigo": "fisioterapia",
+      "motivo": "Sem grupo de anúncios próprio: o Planejador não mostrou busca de dono de clínica para fisioterapia (só termos de paciente). Atendida por /saude/. Para publicar: preencher os campos como em psicologia e trocar publicada para true. Conselho: COFFITO e Crefito-3 (Resoluções COFFITO 424/2013 e 532/2021)."
+    },
+    {
+      "slug": "dermatologia",
+      "publicada": false,
+      "nome": "dermatologia",
+      "codigo": "dermatologia",
+      "motivo": "Sem grupo de anúncios próprio: sem busca de dono de clínica no Planejador; quem anuncia cai em \"marketing médico\". Atendida por /saude/. Para publicar: preencher os campos como em psicologia e trocar publicada para true. Conselho: CFM e Cremesp (Resolução CFM 2.336/2023); dermatologia é especialidade médica."
+    }
+  ]
+}

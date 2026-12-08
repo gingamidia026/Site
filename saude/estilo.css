@@ -1,0 +1,62 @@
+/* Landing pages da saúde (/saude/ e /saude/<área>/) · Ginga Mídia
+   Base compartilhada em ../estilo/landing.css; aqui só o que é destas páginas:
+   tabela de conselhos, conferência preenchida e listas da caixa "frente nova".
+   Copiado de estetica/estilo.css (sem o modelo de conversa de aprovação). */
+
+/* tabela de conselhos: quem faz o procedimento e a regra que vale */
+.conselhos { margin-top: 20px; max-width: 760px; border-top: 2px solid var(--cor-fio-forte); }
+.conselhos > div {
+    display: grid;
+    gap: 2px 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--cor-fio);
+}
+.conselhos dt { font-weight: 600; }
+@media (min-width: 640px) { .conselhos > div { grid-template-columns: 300px 1fr; } }
+
+/* conferência preenchida da peça modelo */
+.conferida {
+    margin: 40px 0 0;
+    max-width: 380px;
+    background: var(--cor-papel);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra-media);
+    overflow: hidden;
+}
+.conferida-faixa {
+    padding: 12px 16px;
+    background: var(--campo-escuro);
+    color: var(--sobre-campo-escuro);
+    font-size: var(--t-rotulo);
+    font-weight: 600;
+}
+.conferida ul { list-style: none; padding: 8px 16px; }
+.conferida li {
+    position: relative;
+    padding: 10px 0 10px 34px;
+    border-bottom: 1px solid var(--cor-fio);
+    line-height: var(--entrelinha-texto);
+}
+.conferida li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--raio-pequeno);
+    background: var(--campo-escuro);
+    color: var(--sobre-campo-escuro);
+    font-weight: 600;
+    font-size: var(--t-rotulo);
+    line-height: 1;
+}
+.conferida li.falta { font-weight: 600; border-bottom: 0; }
+.conferida li.falta::before { content: ""; background: var(--cor-papel); box-shadow: inset 0 0 0 1px var(--cor-borda-campo); }
+.conferida-linha { padding: 12px 16px; border-top: 1px solid var(--cor-fio); font-size: var(--t-rotulo); font-weight: 600; }
+
+.caixa-frente .caixa-sub { margin-top: 20px; font-weight: 600; }
+.caixa-frente ul { margin-top: 8px; padding-left: 1.3em; display: grid; gap: 6px; }
+.caixa-frente li::marker { content: "+  "; font-weight: 600; }
