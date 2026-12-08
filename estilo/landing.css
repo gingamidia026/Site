@@ -192,6 +192,18 @@ a { color: inherit; }
     text-wrap: pretty;
 }
 
+/* oferta do anúncio (decisão de Dominique em 27/11/2026): a mesma condição do Google, logo abaixo da proposta */
+.hero-oferta {
+    margin-top: 16px;
+    max-width: var(--leitura);
+    padding-left: 12px;
+    border-left: 3px solid var(--cor-acao);
+    font-size: var(--t-texto);
+    color: var(--sobre-campo-amarelo);
+    text-wrap: pretty;
+}
+.hero-oferta strong { font-weight: 700; }
+
 /* ================= SEÇÕES ================= */
 .secao {
     position: relative;
