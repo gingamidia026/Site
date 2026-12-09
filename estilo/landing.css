@@ -202,7 +202,6 @@ a { color: inherit; }
     color: var(--sobre-campo-amarelo);
     text-wrap: pretty;
 }
-.hero-oferta strong { font-weight: 700; }
 
 /* ================= SEÇÕES ================= */
 .secao {
