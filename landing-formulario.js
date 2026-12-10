@@ -3,7 +3,8 @@
 // Todo link para o WhatsApp (a[href*="wa.me/"]) abre uma janela com o mesmo envelope do bloco
 // da página, sem mostrar o número. O número fica só no href dos links; este arquivo o lê de lá.
 // A mensagem diz de qual landing veio (data-origem) e leva o código do anúncio (data-codigo,
-// que o script.js de cada landing troca pelo valor de ?origem=).
+// que o script.js de cada landing troca pelo valor de ?origem=). data-sobre troca "a clínica" no texto e
+// data-botao dá o nome do formulário na rota do WhatsApp (sem eles, valem "a clínica" e "formulario").
 (function () {
     'use strict';
 
@@ -28,7 +29,7 @@
         return 'Olá! Meu nome é ' + nome + '.\n' +
             'Vim pela ' + origem + '.\n' +
             'Tenho interesse em: ' + servico + '.\n' +
-            (mensagem ? 'Sobre a clínica: ' + mensagem + '\n' : '') +
+            (mensagem ? 'Sobre ' + (form.dataset.sobre || 'a clínica') + ': ' + mensagem + '\n' : '') +
             (codigo ? '(código ' + codigo + ')' : '');
     };
 
@@ -56,7 +57,7 @@
         // rota-whatsapp.js abre o WhatsApp pela rota da caixa, avisa o Google (formulario_enviado) e leva esta aba a /obrigado/;
         // sem ele (bloqueado ou fora do ar), abre o WhatsApp direto, como antes
         if (window.GingaRota) {
-            window.GingaRota.enviarFormulario({ url: url, botao: form.id === 'formJanela' ? '' : 'formulario', codigo: form.dataset.codigo });
+            window.GingaRota.enviarFormulario({ url: url, botao: form.id === 'formJanela' ? '' : (form.dataset.botao || 'formulario'), codigo: form.dataset.codigo });
         } else {
             window.open(url, '_blank', 'noopener');
         }

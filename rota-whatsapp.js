@@ -200,6 +200,9 @@
             // /saude/ e /saude/<área>/ (páginas geradas por infra/gerar-saude.py): saude ou saude-<área>
             var saude = /^\/saude(?:\/([a-z0-9-]{1,30}))?\/?$/.exec(p);
             if (saude) return saude[1] ? 'saude-' + saude[1] : 'saude';
+            // /alimentacao/ e /alimentacao/fotos/ (infra/gerar-alimentacao.py)
+            if (/^\/alimentacao\/?$/.test(p)) return 'alimentacao';
+            if (/^\/alimentacao\/fotos\/?$/.test(p)) return 'alimentacao-fotos';
             return 'inicio';
         };
 

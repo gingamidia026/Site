@@ -1,8 +1,8 @@
-// Página /obrigado/ · Ginga Mídia. O link "Voltar ao site" leva à página de onde a pessoa veio (?de=inicio, odonto, estetica, saude ou saude-<área>).
+// Página /obrigado/ · Ginga Mídia. O link "Voltar ao site" leva à página de onde a pessoa veio (?de=inicio, odonto, estetica, saude, saude-<área>, alimentacao ou alimentacao-fotos).
 // O valor do endereço nunca entra na página: só escolhe um destino de uma lista fixa.
 (function () {
     'use strict';
-    var destinos = { inicio: '/', odonto: '/odonto/', estetica: '/estetica/', saude: '/saude/' };
+    var destinos = { inicio: '/', odonto: '/odonto/', estetica: '/estetica/', saude: '/saude/', alimentacao: '/alimentacao/', 'alimentacao-fotos': '/alimentacao/fotos/' };
     var voltar = document.getElementById('voltar');
     if (!voltar) return;
     var de = new URLSearchParams(window.location.search).get('de');

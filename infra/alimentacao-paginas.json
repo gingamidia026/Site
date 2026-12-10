@@ -1,0 +1,120 @@
+{
+  "_leia": "Dados das páginas de alimentação (campanha de pesquisa do Google da Ginga). Rode: python3 infra/gerar-alimentacao.py. Cada página com publicada=true vira alimentacao/<slug>/index.html (slug vazio vira alimentacao/index.html). Campo faltando vira o marcador [FALTA: campo] visível na página e aviso no terminal (use --estrito antes de publicar). Texto em registro formal, sem número, depoimento, resultado, preço nem desconto. Fica FORA do texto público: preparo da cena, fechar o restaurante, quantidade de fotos, direito de uso das fotos, cadastro em aplicativo de entrega, preço e dado da advogada. Segunda leva (pizzaria, hamburgueria etc.): acrescentar uma página aqui só quando um termo de pesquisa real pedir.",
+  "comum": {
+    "numero_whatsapp": "5516996076565",
+    "base": "https://gingamidia.com",
+    "horario": ["Qual é o horário de atendimento?", "Atendemos pelo WhatsApp das 9h às 18h, todos os dias. Quem chamar fora do horário recebe resposta no dia seguinte."],
+    "trabalhos": ["Posso ver trabalhos da Ginga?", "Pode. Há fotos de pratos feitas pela Ginga nesta página. Peça pelo WhatsApp e mandamos mais exemplos de fotos, vídeos e anúncios feitos para empresas de Araraquara."],
+    "galeria": [
+      ["saborizze-escondidinho-frango-batata-doce.webp", "Escondidinho de frango com purê de batata-doce, servido num prato fundo cinza sobre um jogo americano verde, com uma folha de manjericão por cima"],
+      ["saborizze-frango-cremoso-brocolis-bacon.webp", "Prato com arroz, farofa dourada e frango em molho branco com brócolis e bacon, sobre um jogo americano vermelho"],
+      ["saborizze-patinho-moido-pure-batata-doce.webp", "Prato com purê de batata-doce amarelo e patinho moído, com uma folha de hortelã por cima, sobre um jogo americano verde"],
+      ["saborizze-strogonoff-frango.webp", "Strogonoff de frango com arroz branco e batatas rústicas douradas, num prato branco sobre um jogo americano de palha"],
+      ["saborizze-costelinha-barbecue.webp", "Costelinha suína com molho barbecue, arroz branco e mandioca assada, num prato branco sobre um jogo americano vermelho"],
+      ["saborizze-maminha-molho-champignon.webp", "Iscas de maminha com molho de champignon, arroz com cebola frita e purê de batatas, num prato branco sobre um jogo americano vermelho"]
+    ]
+  },
+  "paginas": [
+    {
+      "slug": "",
+      "publicada": true,
+      "prefixo": "alimentacao",
+      "blocos": ["oferta", "dores", "proposta", "servicos", "portfolio_antes", "resumo"],
+      "seo_titulo": "Marketing para restaurante, pizzaria e delivery em Araraquara",
+      "seo_descricao": "Anúncios no Google e no Instagram, fotos dos pratos feitas no local e resumo semanal pelo WhatsApp para restaurante e delivery em Araraquara. Proposta por escrito.",
+      "og_descricao": "A Ginga vai até o seu restaurante, faz as fotos dos pratos, cuida dos anúncios e mostra cada peça para você aprovar antes de publicar. Peça a proposta por escrito pelo WhatsApp.",
+      "h1": "Anúncios, fotos e vídeos para o seu restaurante, pizzaria ou delivery",
+      "hero_apoio": "A Ginga Mídia é de Araraquara. A Ginga vai até o seu restaurante e faz as fotos dos pratos no local, cuida dos anúncios no Google e no Instagram e mostra cada peça para você aprovar antes de publicar. Toda semana, você recebe pelo WhatsApp um resumo de uma tela: quanto foi investido e quantas pessoas chamaram pelo anúncio.",
+      "hero_linha": "Você conta o que o restaurante precisa e recebe a proposta por escrito, com o valor do serviço e a verba de anúncio separados. Pedir a proposta não custa nada e não obriga a nada.",
+      "botao_topo": "Pedir proposta pelo WhatsApp",
+      "codigo": "alimentacao",
+      "mensagem_whats": "Olá! Tenho um restaurante, pizzaria ou delivery e quero uma proposta da Ginga.",
+      "origem_form": "página de restaurantes",
+      "placeholder_form": "Ex.: pizzaria em Araraquara que quer fotos novas dos pratos e anúncios para o delivery.",
+      "final_titulo": "Conte o que o seu restaurante precisa",
+      "dores": [
+        "Você já pagou uma agência e recebeu só um relatório de curtidas.",
+        "Você não sabe quais conversas vieram do anúncio, do Instagram ou do aplicativo de entrega.",
+        "As fotos dos pratos não estão boas.",
+        "O cardápio e o Instagram usam fotos de outra casa ou de banco de imagens."
+      ],
+      "ginga_faz": [
+        "Vai até o seu restaurante e faz as fotos dos pratos no local.",
+        "Cria os anúncios no Google e no Instagram: público, imagens e textos, sempre mostrados para você antes de publicar.",
+        "Faz o site, com o endereço, o horário e o botão de WhatsApp.",
+        "Acompanha os anúncios toda semana e combina os ajustes com você.",
+        "Reconhece as conversas que chegam pelo anúncio (o link leva um código para o WhatsApp) e manda o resumo da semana.",
+        "Se o restaurante precisar, cuida também do Instagram."
+      ],
+      "restaurante_faz": [
+        "Conta o que quer divulgar e quais são os pratos principais.",
+        "Recebe a Ginga no local.",
+        "Aprova cada peça antes de publicar, por uma mensagem no WhatsApp: \"aprovado\" ou o ajuste que você quer, pode ser por áudio.",
+        "Define quanto quer investir em anúncio. Essa verba é paga direto ao Google e ao Instagram e fica separada do serviço da Ginga.",
+        "Responde as conversas que chegam pelo WhatsApp."
+      ],
+      "servicos": [
+        ["Fotos dos pratos", "Feitas no seu restaurante, para cardápio, Instagram e anúncio."],
+        ["Anúncios no Google e no Instagram", "Com o público de Araraquara e a verba que você definir."],
+        ["Vídeos curtos", "Para o Instagram e para os anúncios."],
+        ["Site", "Com endereço, horário e botão de WhatsApp."],
+        ["Gestão do Instagram", "Calendário de publicações, legendas e textos."]
+      ],
+      "fotos_chamada": "A Ginga vai até o seu restaurante e faz as fotos dos pratos no local.",
+      "portfolio_texto": "Fotos de pratos que a Ginga fez em Araraquara. É um trabalho de outro negócio de alimentação, mostrado aqui como exemplo do nosso estilo de foto.",
+      "passos_titulo": "Do primeiro contato ao anúncio no ar",
+      "passos": [
+        ["Conversa", "Você conta sobre o restaurante pelo WhatsApp. Pode ser por áudio."],
+        ["Proposta", "Você recebe por escrito o que vamos fazer, os prazos, o valor do serviço e quanto sugerimos investir em anúncio."],
+        ["Produção", "Combinamos a ida ao restaurante para fotografar os pratos, criamos as peças e mostramos tudo antes de publicar."],
+        ["Acompanhamento", "Conferimos os números dos anúncios toda semana e combinamos os próximos ajustes."]
+      ],
+      "duvidas": [
+        ["Quanto custa?", "Depende do que o restaurante precisa: só fotos, só anúncio, ou também site e Instagram. Você recebe a proposta por escrito, com o valor do serviço e a verba sugerida de anúncio separados, antes de decidir. Pedir a proposta não custa nada e não obriga a nada."],
+        ["Como eu sei que a conversa veio do anúncio?", "O link do anúncio abre o WhatsApp com um código na mensagem. A Ginga conta as mensagens com esse código e manda a lista."],
+        ["Vocês garantem mais pedidos?", "Não. A Ginga não promete número de pedidos. Medimos as conversas que chegam pelo anúncio e mostramos os números toda semana."],
+        "trabalhos",
+        "horario"
+      ]
+    },
+    {
+      "slug": "fotos",
+      "publicada": true,
+      "prefixo": "fotos",
+      "blocos": ["paraque", "portfolio_depois", "quemfaz"],
+      "seo_titulo": "Fotos de comida para restaurante e delivery em Araraquara",
+      "seo_descricao": "Fotos dos seus pratos, feitas no seu restaurante em Araraquara, para cardápio, delivery, Instagram e anúncio. Peça a proposta por escrito pelo WhatsApp.",
+      "og_descricao": "A Ginga vai até o seu restaurante e faz as fotos dos pratos no local. Você aprova cada foto. Peça a proposta por escrito pelo WhatsApp.",
+      "h1": "Fotos dos seus pratos, feitas no seu restaurante, em Araraquara",
+      "hero_apoio": "A Ginga Mídia é de Araraquara. A Ginga vai até o seu restaurante e faz as fotos dos pratos no local. Você aprova cada foto.",
+      "hero_linha": "Você pede a proposta pelo WhatsApp e recebe por escrito. Pedir a proposta não custa nada e não obriga a nada.",
+      "botao_topo": "Pedir proposta de fotos pelo WhatsApp",
+      "codigo": "fotos",
+      "mensagem_whats": "Olá! Quero uma proposta de fotos dos pratos do meu restaurante.",
+      "origem_form": "página de fotos de comida",
+      "placeholder_form": "Ex.: pizzaria em Araraquara que quer fotos novas dos pratos do cardápio.",
+      "final_titulo": "Conte o que o seu restaurante precisa",
+      "paraque_texto": "Fotos dos seus pratos para o cardápio, o delivery, o Instagram e o anúncio.",
+      "paraque": [
+        "Cardápio: o cliente vê o prato que vai pedir.",
+        "Delivery: a foto do prato é a vitrine de quem pede de casa.",
+        "Instagram: publicações com os pratos do seu restaurante, e não de outra casa.",
+        "Anúncio: a foto do anúncio mostra o que você serve."
+      ],
+      "portfolio_texto": "Fotos de pratos que a Ginga fez em Araraquara. É um trabalho de outro negócio de alimentação, mostrado aqui como exemplo do nosso estilo de foto.",
+      "passos_titulo": "Como é pedir as fotos",
+      "passos": [
+        ["Pedido", "Você pede a proposta pelo WhatsApp. Pode ser por áudio."],
+        ["Proposta", "Você recebe a proposta por escrito, antes de decidir."],
+        ["Fotos no local", "A Ginga fotografa os pratos no seu restaurante."],
+        ["Aprovação", "Você vê as fotos e aprova cada uma."]
+      ],
+      "duvidas": [
+        ["Quanto custa?", "Depende do que o restaurante precisa. Você recebe a proposta por escrito, antes de decidir. Pedir a proposta não custa nada e não obriga a nada."],
+        ["As fotos garantem mais pedidos?", "Não. A Ginga não promete número de pedidos."],
+        "trabalhos",
+        "horario"
+      ]
+    }
+  ]
+}
