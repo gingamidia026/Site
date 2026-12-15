@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- passo 3, produção: tela com o vídeo em edição e a linha de cortes -->
+  <rect width="320" height="200" fill="#F2E8DC"/>
+  <circle cx="160" cy="100" r="80" fill="#D97D0D"/>
+  <!-- janela do site com o vídeo -->
+  <rect x="88" y="24" width="144" height="104" rx="10" fill="#1D233B"/>
+  <g fill="#F2E8DC"><circle cx="103" cy="38" r="4.5"/><circle cx="117" cy="38" r="4.5" opacity=".55"/><circle cx="131" cy="38" r="4.5" opacity=".55"/></g>
+  <rect x="99" y="50" width="122" height="66" rx="4" fill="#FFFAF2"/>
+  <!-- botão de reproduzir -->
+  <circle cx="160" cy="83" r="21" fill="#BF471B"/>
+  <path fill="#FFFAF2" d="M153 72l18 11-18 11Z"/>
+  <!-- linha de cortes -->
+  <rect x="62" y="142" width="196" height="34" rx="7" fill="#1D233B"/>
+  <rect x="70" y="150" width="46" height="18" rx="3" fill="#F2AE30"/>
+  <rect x="122" y="150" width="36" height="18" rx="3" fill="#03588C"/>
+  <rect x="164" y="150" width="52" height="18" rx="3" fill="#BF471B"/>
+  <rect x="222" y="150" width="28" height="18" rx="3" fill="#F2E8DC"/>
+  <!-- agulha de reprodução -->
+  <path fill="none" stroke="#FFFAF2" stroke-width="4" stroke-linecap="round" d="M190 142v38"/>
+  <path fill="#FFFAF2" d="M182 134h16l-8 10Z"/>
+</svg>

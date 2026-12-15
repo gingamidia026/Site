@@ -416,7 +416,7 @@ a { color: inherit; }
 }
 .carimbo-fundo { fill: var(--cor-papel); stroke: currentColor; stroke-width: 3; }
 .carimbo-linha { fill: none; stroke: currentColor; stroke-width: 3; }
-.carimbo-texto { font: 600 10.5px var(--fonte-texto); letter-spacing: 1.6px; fill: currentColor; }
+.carimbo-texto { font: 600 10.5px var(--fonte-texto); letter-spacing: 0.9px; fill: currentColor; }
 .carimbo-centro { font: 900 15px var(--fonte-titulo); font-stretch: 62.5%; fill: currentColor; }
 @keyframes girar { to { transform: rotate(360deg); } }
 
@@ -736,9 +736,14 @@ a { color: inherit; }
 .grade-portfolio .selo-nome { font-size: var(--t-texto); font-stretch: 75%; font-weight: 800; letter-spacing: .01em; overflow-wrap: break-word; }
 .grade-portfolio .selo-valor { font-size: var(--t-rotulo); }
 .grade-portfolio > .selo > .ver-mais { right: 14px; bottom: 14px; padding: 0 12px; }
+/* número ímpar de trabalhos: o último selo fica no meio da linha, sem buraco ao lado */
+.grade-portfolio > .selo:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
 
 @media (min-width: 900px) {
-    .grade-portfolio { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+    .grade-portfolio { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 40px 24px; }
+    .grade-portfolio > .selo, .grade-portfolio > .selo:last-child:nth-child(odd) { grid-column: span 2; width: auto; justify-self: stretch; }
+    /* 7 trabalhos: a última linha (3 selos) fica centralizada */
+    .grade-portfolio > .selo:nth-child(5):nth-last-child(3) { grid-column: 2 / span 2; }
     .grade-portfolio .selo-nome { font-size: var(--t-destaque); }
     /* um pouco de ritmo vertical, sem inclinar nada */
     .grade-portfolio > .selo:nth-child(even) { margin-top: 48px; }
@@ -2173,7 +2178,7 @@ body.modal-aberto { overflow: hidden; }
     transform: rotate(-10deg);
 }
 .rodape-carimbo-aro { fill: none; stroke: currentColor; stroke-width: 3; }
-.rodape-carimbo-texto { font: 600 10.5px var(--fonte-texto); letter-spacing: 1.6px; fill: currentColor; }
+.rodape-carimbo-texto { font: 600 10.5px var(--fonte-texto); letter-spacing: 0.9px; fill: currentColor; }
 .rodape-carimbo-centro { font: 900 15px var(--fonte-titulo); font-stretch: 62.5%; fill: currentColor; }
 
 .rodape-copy {
@@ -2405,6 +2410,7 @@ body.modal-aberto { overflow: hidden; }
 .galeria-proximo { right: 8px; }
 .galeria-legenda { margin: 0; font-weight: 600; }
 .galeria-miniaturas { display: flex; flex-wrap: wrap; gap: 8px; }
+.galeria-seta[hidden], .galeria-miniaturas[hidden] { display: none; }   /* galeria de um item só (selo 05): sem setas nem miniatura */
 .galeria-miniatura {
     position: relative;
     flex: none;

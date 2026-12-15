@@ -1,4 +1,4 @@
-// Páginas de alimentação (/alimentacao/ e /alimentacao/fotos/) · Ginga Mídia
+// Páginas de alimentação (/alimentacao/) · Ginga Mídia
 // Um arquivo só para todas as áreas: o código padrão e a mensagem de cada página vêm dos atributos
 // data-codigo-padrao e data-mensagem do <body> (gravados por infra/gerar-alimentacao.py).
 // Troca o código da mensagem do WhatsApp pelo valor de ?origem= (ex.: ?origem=AN01), para a Ginga

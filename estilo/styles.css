@@ -229,7 +229,7 @@ a { color: inherit; }
 }
 .carimbo-fundo { fill: var(--cor-papel); stroke: currentColor; stroke-width: 3; }
 .carimbo-linha { fill: none; stroke: currentColor; stroke-width: 3; }
-.carimbo-texto { font: 600 10.5px var(--fonte-texto); letter-spacing: 1.6px; fill: currentColor; }
+.carimbo-texto { font: 600 10.5px var(--fonte-texto); letter-spacing: 0.9px; fill: currentColor; }
 .carimbo-centro { font: 900 15px var(--fonte-titulo); font-stretch: 62.5%; fill: currentColor; }
 @keyframes girar { to { transform: rotate(360deg); } }
 

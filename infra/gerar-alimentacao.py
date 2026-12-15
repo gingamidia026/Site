@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gerador das páginas de alimentação · Ginga Mídia (/alimentacao/ e /alimentacao/fotos/).
+"""Gerador da página de alimentação · Ginga Mídia (/alimentacao/). A antiga /alimentacao/fotos/ virou, em 15/12/2026, um redirecionamento feito à mão para /alimentacao/.
 
 Lê infra/alimentacao-paginas.json (texto de cada página) e infra/molde-alimentacao.html (o molde único, com
 infra/molde-alimentacao-portfolio.html como trecho repetível) e grava alimentacao/index.html (página de slug vazio)
@@ -105,16 +105,11 @@ def montar_pagina(molde, portfolio, comum, pagina):
         for i, (t, d) in enumerate(passos, 1)) or '                <li>%s</li>' % esc(marcador(pagina, 'passos'))
     servicos_html = '\n'.join(
         '                <div><dt>%s</dt><dd>%s</dd></div>' % (esc(n), esc(d)) for n, d in (pagina.get('servicos') or []))
-    galeria_html = '\n'.join(
-        '                <li><img src="%sImagens/Alimentacao/%s" alt="%s" width="1000" height="1000" loading="lazy"></li>' % (raiz, esc(arq), esc(alt))
-        for arq, alt in comum['galeria'])
 
     valores = {
         'raiz': raiz, 'ativos': ativos, 'caminho': caminho(pagina), 'prefixo': esc(prefixo),
         'wa': esc(wa), 'mensagem_whats': esc(msg), 'data': date.today().isoformat(),
-        'duvidas': duvidas_html, 'passos': passos_html, 'servicos': servicos_html, 'galeria': galeria_html,
-        'fotos_chamada': texto(pagina, 'fotos_chamada') if 'servicos' in blocos else '',
-        'paraque_texto': texto(pagina, 'paraque_texto') if 'paraque' in blocos else '',
+        'duvidas': duvidas_html, 'passos': passos_html, 'servicos': servicos_html,
     }
     for campo in CAMPOS_TEXTO:
         valores.setdefault(campo, texto(pagina, campo))

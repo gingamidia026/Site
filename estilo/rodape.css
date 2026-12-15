@@ -85,7 +85,7 @@
     transform: rotate(-10deg);
 }
 .rodape-carimbo-aro { fill: none; stroke: currentColor; stroke-width: 3; }
-.rodape-carimbo-texto { font: 600 10.5px var(--fonte-texto); letter-spacing: 1.6px; fill: currentColor; }
+.rodape-carimbo-texto { font: 600 10.5px var(--fonte-texto); letter-spacing: 0.9px; fill: currentColor; }
 .rodape-carimbo-centro { font: 900 15px var(--fonte-titulo); font-stretch: 62.5%; fill: currentColor; }
 
 .rodape-copy {

@@ -140,7 +140,7 @@ document.querySelectorAll('[data-ampliar]').forEach(selo => {
 // sem mostrar o número; o serviço do link já vem marcado
 const servicoDoLink = {
   'sobre anúncios': 'Anúncios',
-  'sobre fotos': 'Fotos e vídeos',
+  'sobre edição de vídeos': 'Vídeos',
   'sobre criação de site': 'Criação de site'
 };
 

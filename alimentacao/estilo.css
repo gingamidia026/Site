@@ -1,4 +1,4 @@
-/* Páginas de alimentação (/alimentacao/ e /alimentacao/fotos/) · Ginga Mídia
+/* Páginas de alimentação (/alimentacao/) · Ginga Mídia
    Base compartilhada em ../estilo/landing.css; aqui só o que é destas páginas: lista de serviços,
    galeria de fotos de pratos, vídeo do portfólio, links com seta e a caixa "frente nova" (a mesma da saúde).
    Sem estilo inline no HTML (CSP style-src 'self'). */

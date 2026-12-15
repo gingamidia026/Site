@@ -1,5 +1,5 @@
 // "Alguns trabalhos": cada selo ampliado vira uma galeria do trabalho real.
-// Fotos e vídeos passam por setas, deslize do dedo, teclado (← →) e miniaturas;
+// Vídeos e publicações passam por setas, deslize do dedo, teclado (← →) e miniaturas;
 // o site abre de verdade, dentro de um celular desenhado.
 // Material de clientes publicado com autorização confirmada por Dominique (25/11 e 30/11/2026).
 (() => {
@@ -13,13 +13,6 @@
   const video = (arquivo, titulo, alt) => ({ tipo: 'video', arquivo, capa: arquivo.replace('.mp4', '.webp'), titulo, alt });
 
   const GALERIAS = {
-    fotos: [
-      foto('foto-saborizze-lasanha.webp', 'Lasanha', 'Fatia de lasanha gratinada com folhas de manjericão'),
-      foto('foto-saborizze-frango.webp', 'Frango com arroz e legumes', 'Coxa de frango assada com arroz amarelo e legumes'),
-      foto('foto-saborizze-abobrinha.webp', 'Rolinhos de abobrinha', 'Rolinhos de abobrinha gratinados com molho de tomate'),
-      foto('foto-saborizze-macarrao.webp', 'Macarrão ao molho', 'Macarrão ao molho de tomate com queijo ralado e salsinha'),
-      foto('foto-saborizze-producao.webp', 'Marmitas na produção', 'Marmita com queijo e salsinha na frente de outras marmitas')
-    ],
     reels: [
       video('video-saborizze-molho.mp4', 'Molho sobre o nhoque', 'Concha despejando molho de carne sobre o nhoque na marmita'),
       video('video-saborizze-processo.mp4', 'Do preparo à selagem', 'Vídeo da Saborizze em quatro passos: preparo, forno, ultracongelamento e selagem das marmitas'),
@@ -39,8 +32,7 @@
       foto('post-na-financie.webp', 'Financie com as melhores condições', 'Publicação da Nova América Veículos sobre financiamento do Nissan Kicks')
     ],
     ginga: [
-      video('video-ginga-anuncio-whatsapp.mp4', 'Do anúncio ao WhatsApp', 'Vídeo da Ginga Mídia que mostra em quatro passos como o anúncio leva o cliente ao WhatsApp'),
-      video('video-ginga-site.mp4', 'Apresentação do site', 'Vídeo da Ginga Mídia que apresenta o site e o relatório do anúncio')
+      video('video-ginga-anuncio-whatsapp.mp4?v=20261215', 'Do anúncio ao WhatsApp', 'Vídeo da Ginga Mídia que mostra em quatro passos como o anúncio leva o cliente ao WhatsApp')
     ],
     catalogo: [
       foto('catalogo-na-kicks.webp', 'Nissan Kicks', 'Capa do catálogo de WhatsApp da Nova América Veículos: Nissan Kicks'),
@@ -51,9 +43,9 @@
     ],
     carrossel: [
       foto('post-ginga-capa.webp', 'O que a Ginga faz diferente', 'Capa do carrossel da Ginga Mídia: o que a Ginga faz diferente com o seu negócio'),
-      foto('post-ginga-time.webp', 'Um só time para tudo', 'Lâmina do carrossel da Ginga Mídia: um só time para tudo'),
+      foto('post-ginga-time.webp?v=20261215', 'Um só time para tudo', 'Lâmina do carrossel da Ginga Mídia: um só time para tudo'),
       foto('post-ginga-proposta.webp', 'Proposta por escrito', 'Lâmina do carrossel da Ginga Mídia: proposta por escrito'),
-      foto('post-ginga-etapa.webp', 'Você aprova cada etapa', 'Lâmina do carrossel da Ginga Mídia: você aprova cada etapa'),
+      foto('post-ginga-etapa.webp?v=20261215', 'Você aprova cada etapa', 'Lâmina do carrossel da Ginga Mídia: você aprova cada etapa'),
       foto('post-ginga-resumo.webp', 'Resumo todo mês', 'Lâmina do carrossel da Ginga Mídia: resumo todo mês'),
       foto('post-ginga-final.webp', 'Vamos conversar?', 'Lâmina final do carrossel da Ginga Mídia: vamos conversar?')
     ],
@@ -156,7 +148,7 @@
     mostrar(0);
   };
 
-  // ---------- selos fechados: fotos e vídeos se alternam sozinhos, como na vitrine do topo ----------
+  // ---------- selos fechados: vídeos e publicações se alternam sozinhos, como na vitrine do topo ----------
   // Vídeo toca mudo e em laço, só com o selo à vista; sem baixar nada antes da vez dele.
   // O primeiro item de cada galeria é a capa que já está no HTML. Menos movimento: fica a capa.
   const rodizios = [];

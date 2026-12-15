@@ -1,6 +1,6 @@
 // Dados da vitrine do início (os três selos do hero).
 // Material de clientes, publicado com autorização confirmada por Dominique em 25/11/2026.
-// Saborizze (fotos e vídeos do portfólio) acrescentada a pedido de Dominique em 30/11/2026.
+// Saborizze (vídeos do portfólio; as fotos de prato saíram do site em 15/12/2026) acrescentada a pedido de Dominique em 30/11/2026.
 // Sem este arquivo, o site mostra as fotos de banco de sempre.
 // Números do Google Ads lidos em 25/11/2026 (conta da Sabrina, campanha
 // "[TRABALHISTA] [SEM REGISTRO]", todo o período). As semanas somam o total.
@@ -74,11 +74,6 @@ window.vitrineDados = {
       { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-argo.mp4', capa: 'video-argo.webp', titulo: 'Fiat Argo Drive 2024', alt: 'Vídeo de anúncio do Fiat Argo Drive 2024 da Nova América Veículos' },
       { tipo: 'video', cliente: 'Saborizze', arquivo: 'video-saborizze-queijo.mp4', capa: 'video-saborizze-queijo.webp', titulo: 'Queijo por cima', alt: 'Mão com luva espalhando queijo ralado sobre a marmita' },
       { tipo: 'video', cliente: 'Nova América Veículos', arquivo: 'video-civic.mp4', capa: 'video-civic.webp', titulo: 'Honda Civic LXR', alt: 'Vídeo de anúncio do Honda Civic LXR da Nova América Veículos' },
-      { tipo: 'foto', formato: 'horizontal', cliente: 'Saborizze', arquivo: 'foto-saborizze-frango.webp', titulo: 'Frango com arroz e legumes', alt: 'Coxa de frango assada com arroz amarelo e legumes em cubos, num prato branco' },
-      { tipo: 'foto', formato: 'horizontal', cliente: 'Saborizze', arquivo: 'foto-saborizze-abobrinha.webp', titulo: 'Rolinhos de abobrinha', alt: 'Rolinhos de abobrinha gratinados com molho de tomate e queijo' },
-      { tipo: 'foto', formato: 'horizontal', cliente: 'Saborizze', arquivo: 'foto-saborizze-macarrao.webp', titulo: 'Macarrão ao molho', alt: 'Macarrão ao molho de tomate com queijo ralado e salsinha' },
-      { tipo: 'foto', formato: 'horizontal', cliente: 'Saborizze', arquivo: 'foto-saborizze-lasanha.webp', titulo: 'Lasanha', alt: 'Fatia de lasanha gratinada com folhas de manjericão' },
-      { tipo: 'foto', formato: 'horizontal', cliente: 'Saborizze', arquivo: 'foto-saborizze-producao.webp', titulo: 'Marmitas na produção', alt: 'Marmita com queijo e salsinha na frente de várias outras na bancada da cozinha' }
     ]
   },
 
@@ -90,5 +85,5 @@ window.vitrineDados = {
     alt: 'Início do site da advogada Sabrina Conrado, com a chamada "Advogada previdenciária em Matão/SP" e a foto dela'
   },
 
-  origem: '01: anúncios da Advogada Sabrina Conrado. 02: fotos e vídeos da Nova América Veículos e da Saborizze. 03: site da Advogada Sabrina Conrado.'
+  origem: '01: anúncios da Advogada Sabrina Conrado. 02: vídeos da Nova América Veículos e da Saborizze. 03: site da Advogada Sabrina Conrado.'
 };

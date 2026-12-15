@@ -106,7 +106,7 @@
   const previaPortfolio = (p, pasta) => {
     const caixa = el('div', 'vitrine-previa previa-celulares');
     caixa.setAttribute('role', 'img');
-    caixa.setAttribute('aria-label', `Portfólio: vídeos e fotos feitos para a ${p.cliente}`);
+    caixa.setAttribute('aria-label', `Portfólio: vídeos feitos para a ${p.cliente}`);
     const ordem = intercalar(p.itens);
     if (!ordem.length) return caixa;
 
