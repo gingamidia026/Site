@@ -1,0 +1,446 @@
+/* Página de advocacia (/advocacia/) · Ginga Mídia · direção "a Ginga de terno" (16/12/2026)
+   Carregado só nesta página, depois de landing.css, rodape.css e cookies.css.
+   Mesma identidade (Archivo, títulos em caixa alta na extracondensada Black, cores da paleta), com o tom de um
+   documento bem apresentado: abertura e regras em azul escuro, o resto em papel e creme, amarelo só sobre o azul,
+   botão vermelho. Sem aves, onça, sol, folhas, carimbo ou ondas largas. O único sinal da marca é a borda de selo
+   serrilhado em volta dos resultados, como uma peça anexada a um processo. Fios finos no lugar de cartões iguais.
+   Celular primeiro: as regras soltas valem para 320 a 767 px; as @media sobem para tablet e PC. */
+
+.pagina-advocacia {
+    --adv-azul: #1D233B;
+    --adv-papel: #FBF6EE;
+    --adv-creme: #F2E8DC;
+    --adv-claro: #FFFAF2;
+    --adv-amarelo: #F2AE30;
+    --adv-vermelho: #BF471B;
+    --adv-barra: #5C6380;            /* barras do gráfico: azul escuro mais claro (5,9:1 no papel) */
+    --adv-suave: #4A5068;            /* texto de apoio no claro (7,4:1 no papel) */
+    --adv-fio: rgba(29, 35, 59, .22);
+    --adv-fio-azul: rgba(242, 232, 220, .26);
+    --adv-respiro: clamp(56px, 8vw, 104px);
+    background: var(--adv-papel);
+}
+
+/* anel de foco do "Pular para o conteúdo": amarelo, porque o link é azul escuro sobre azul escuro */
+.pagina-advocacia .pular:focus-visible { outline-color: var(--adv-amarelo); }
+
+/* ================= BASE DOS BLOCOS ================= */
+.adv-bloco {
+    position: relative;
+    padding: var(--adv-respiro) 0;
+    scroll-margin-top: 8px;
+}
+.adv-miolo {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding-inline: var(--margem);
+}
+
+.adv-h1,
+.adv-h2 {
+    font-size: var(--t-titulo);
+    max-width: 15em;
+    text-wrap: balance;
+}
+.adv-h3 {
+    font-size: var(--t-destaque);
+    font-stretch: 75%;
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: none;
+}
+.adv-texto {
+    margin-top: 20px;
+    max-width: 58ch;
+    font-size: var(--t-destaque);
+    line-height: 1.4;
+    text-wrap: pretty;
+}
+.adv-perto {
+    margin-top: 12px;
+    max-width: 46ch;
+    font-size: var(--t-rotulo);
+    line-height: 1.45;
+    color: var(--adv-suave);
+}
+
+/* lista com fios finos (no lugar de cartões) */
+.lista-fios { list-style: none; border-top: 2px solid var(--adv-azul); }
+.lista-fios li {
+    max-width: 65ch;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--adv-fio);
+    text-wrap: pretty;
+}
+
+/* links de texto */
+.pagina-advocacia main a:not(.botao) {
+    font-weight: 600;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+/* leitor de tela: tabela do gráfico */
+.so-leitor {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ================= TOPO E ABERTURA (azul escuro) ================= */
+.adv-topo {
+    background: var(--adv-azul);
+    padding-top: 20px;
+}
+.adv-logo { height: 44px; width: auto; }
+
+.adv-abertura {
+    background: var(--adv-azul);
+    color: var(--adv-creme);
+    padding-top: clamp(28px, 5vw, 64px);
+    padding-bottom: 0;
+}
+.adv-abertura :focus-visible { outline-color: var(--adv-amarelo); }
+.adv-abertura-grade { display: grid; gap: 40px; }
+
+.adv-apoio {
+    margin-top: 18px;
+    max-width: 40em;
+    font-size: var(--t-texto);
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+/* frase do atendimento, sempre perto do botão: fio amarelo (o único destaque sobre o azul) */
+.adv-distancia {
+    margin-top: 18px;
+    max-width: 44ch;
+    padding-left: 14px;
+    border-left: 3px solid var(--adv-amarelo);
+    font-size: var(--t-texto);
+    font-weight: 600;
+    line-height: 1.4;
+}
+.adv-abertura .botao {
+    margin-top: 20px;
+    border-color: var(--adv-vermelho);
+}
+.adv-sob-botao {
+    margin-top: 14px;
+    max-width: 48ch;
+    font-size: var(--t-rotulo);
+    line-height: 1.45;
+}
+
+.adv-abertura-figura { padding-bottom: 48px; }
+.adv-legenda {
+    margin-top: 18px;
+    max-width: 46ch;
+    font-size: var(--t-rotulo);
+    line-height: 1.45;
+}
+.adv-legenda a { color: var(--adv-amarelo); display: inline-block; padding-block: 12px; margin-block: -12px; } /* área de toque de 44 px sem afastar as linhas */
+
+/* faixa fina de correio aéreo no fim da abertura (o limite de estampa desta página) */
+.adv-faixa {
+    height: 10px;
+    background: url("../Imagens/Estampas/correio-aereo.webp") left top / 100px auto repeat-x;
+}
+
+/* ================= TELAS DO SITE (computador e celular) ================= */
+.aparelhos {
+    position: relative;
+    padding-right: 14%;
+    padding-bottom: 12%;
+}
+.tela-pc {
+    border-radius: var(--raio);
+    overflow: hidden;
+    background: var(--adv-creme);
+    border: 1px solid rgba(242, 232, 220, .5);
+    box-shadow: var(--sombra-media);
+}
+.tela-pc-barra {
+    padding: 6px 12px;
+    background: var(--adv-creme);
+    color: var(--adv-azul);
+    font-size: var(--t-rotulo);
+    font-weight: 600;
+    line-height: 1.2;
+    max-width: none;
+}
+.tela-pc img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.tela-celular {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 30%;
+    padding: 5px;
+    border-radius: 18px;
+    background: var(--adv-azul);
+    border: 2px solid var(--adv-creme);
+    box-shadow: var(--sombra-media);
+}
+.tela-celular img { width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 13px; }
+
+/* ================= 2º BLOCO · EQUIPE ================= */
+.adv-equipe { background: var(--adv-papel); }
+.adv-fichas { margin-top: 28px; display: grid; gap: 14px; }
+
+.ficha-adv {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 16px;
+    background: var(--adv-claro);
+    border: 1px solid var(--adv-fio);
+    border-radius: var(--raio);
+    cursor: pointer;
+    transition: border-color var(--duracao) var(--ease-saida);
+}
+@media (hover: hover) { .ficha-adv:hover { border-color: var(--adv-azul); } }
+.ficha-adv-foto { width: 76px; height: 76px; object-fit: cover; border-radius: var(--raio-pequeno); background: var(--adv-creme); }
+.ficha-adv-nome { font-size: var(--t-destaque); font-stretch: 75%; font-weight: 800; line-height: 1.1; }
+.ficha-adv-cuida { margin-top: 6px; font-size: var(--t-texto); line-height: 1.45; text-wrap: pretty; }
+.ficha-adv .ver-mais {
+    margin-top: 6px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--adv-azul);
+    font: 600 var(--t-texto)/1 var(--fonte-texto);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    cursor: pointer;
+}
+.ficha-adv .ver-mais:active { transform: scale(.97); }
+
+.adv-nota {
+    margin-top: 24px;
+    max-width: 65ch;
+    padding-top: 16px;
+    border-top: 1px solid var(--adv-fio);
+    text-wrap: pretty;
+}
+
+/* ficha ampliada na janela (ficha-ampliar.js): mesmo cartão, com a lista e o botão */
+.modal-ficha {
+    width: min(560px, 100%);
+    padding: 64px 0 16px;
+}
+.modal-ficha .ficha-adv { cursor: default; grid-template-columns: 96px minmax(0, 1fr); padding: 22px; }
+.modal-ficha .ficha-adv-foto { width: 96px; height: 96px; }
+.modal-ficha .selo-mais {
+    grid-column: 1 / -1;
+    padding-top: 16px;
+    border-top: 1px solid var(--adv-fio);
+}
+.modal-ficha .ficha-lista-titulo { font-size: var(--t-destaque); font-stretch: 75%; font-weight: 800; text-transform: none; }
+.modal-ficha .ficha-lista { list-style: none; margin: 10px 0 14px; }
+.modal-ficha .ficha-lista li { padding: 6px 0; border-bottom: 1px solid var(--adv-fio); }
+.modal-ficha .botao { margin-top: 14px; }
+
+/* ================= 3º BLOCO · RESULTADOS (o maior destaque) ================= */
+.adv-resultados { background: var(--adv-creme); }
+
+/* peça anexada: borda de selo serrilhado (mesmo picote do selo colado da carta) */
+.anexo {
+    --furo: 7px;
+    --fundo: var(--adv-claro);
+    position: relative;
+    padding: calc(var(--furo) * 2 + 22px) calc(var(--furo) * 2 + 14px);
+    background:
+        radial-gradient(var(--furo), #0000 98%, var(--fundo)) round
+            calc(var(--furo) * -1.5) calc(var(--furo) * -1.5) / calc(var(--furo) * 3) calc(var(--furo) * 3),
+        linear-gradient(var(--fundo) 0 0) no-repeat 50% / calc(100% - var(--furo) * 3) calc(100% - var(--furo) * 3);
+    filter: drop-shadow(0 1px 1px rgba(29, 35, 59, .18));
+}
+
+.anexo > .adv-texto { font-size: var(--t-texto); line-height: 1.5; }
+.resultados-grade { margin-top: 32px; display: grid; gap: 32px; }
+
+.grafico-titulo {
+    font-size: var(--t-destaque);
+    font-stretch: 75%;
+    font-weight: 800;
+    text-transform: none;
+    line-height: 1.15;
+}
+.grafico-svg { width: 100%; margin-top: 14px; overflow: visible; }
+.grafico-svg .barras rect { fill: var(--adv-barra); }
+.grafico-svg .barras .destaque { fill: var(--adv-vermelho); }
+.grafico-svg .base { stroke: var(--adv-azul); stroke-width: 1.5; }
+.grafico-svg .valores text { font: 700 19px var(--fonte-texto); fill: var(--adv-azul); }
+.grafico-svg .valores .destaque { fill: var(--adv-vermelho); font-weight: 800; font-size: 22px; }
+.grafico-svg .semanas text { font: 400 14px var(--fonte-texto); fill: var(--adv-suave); }
+.grafico-fonte { margin-top: 10px; font-size: var(--t-rotulo); color: var(--adv-suave); line-height: 1.45; max-width: 52ch; }
+
+.numeros { list-style: none; border-top: 2px solid var(--adv-azul); align-self: start; }
+.numeros li {
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--adv-fio);
+    line-height: 1.4;
+    text-wrap: pretty;
+}
+.numeros .numero {
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-stretch: 62.5%;
+    font-weight: 900;
+    font-size: var(--t-titulo);
+    line-height: 1;
+    color: var(--adv-azul);
+}
+.numeros li:last-child .numero { color: var(--adv-vermelho); }
+.numeros span { display: block; margin-top: 6px; }
+
+.resultados-site { margin-top: 48px; }
+.resultados-site-texto { max-width: 60ch; text-wrap: pretty; }
+.resultados-site-texto a { display: inline-block; padding-block: 10px; margin-block: -10px; white-space: nowrap; }
+.aparelhos-grandes { margin-top: 20px; padding-right: 10%; }
+.aparelhos-grandes .tela-pc { border-color: var(--adv-fio); }
+.aparelhos-grandes .tela-pc-barra { background: var(--adv-azul); color: var(--adv-creme); }
+.aparelhos-grandes .tela-celular { border-color: var(--adv-claro); }
+
+.como-ler {
+    margin-top: 40px;
+    max-width: 65ch;
+    padding-left: 16px;
+    border-left: 3px solid var(--adv-azul);
+}
+.como-ler p { margin-top: 8px; text-wrap: pretty; }
+
+.adv-chamada .botao { margin-top: 28px; }
+@media (min-width: 360px) and (max-width: 480px) {
+    .adv-chamada .botao { display: block; padding-left: 10px; padding-right: 10px; text-align: center; white-space: nowrap; }
+}
+
+/* ================= 4º BLOCO · SITUAÇÕES ================= */
+.adv-situacoes { background: var(--adv-papel); }
+.lista-situacoes { margin-top: 28px; }
+.lista-situacoes li { font-size: var(--t-destaque); line-height: 1.35; }
+
+/* ================= 5º BLOCO · O QUE FAZEMOS ================= */
+.adv-fazemos { background: var(--adv-creme); }
+.fazemos-grade { margin-top: 32px; display: grid; gap: 36px; }
+.fazemos-coluna .lista-fios { margin-top: 14px; }
+
+/* ================= 6º BLOCO · REGRAS DA OAB (azul escuro) ================= */
+.adv-regras { background: var(--adv-azul); color: var(--adv-creme); }
+.adv-regras :focus-visible { outline-color: var(--adv-amarelo); }
+
+.regras-tabela {
+    width: 100%;
+    margin-top: 32px;
+    border-collapse: collapse;
+    border-top: 2px solid var(--adv-amarelo);
+}
+.regras-tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.regras-tabela tr { display: block; padding: 14px 0 16px; border-bottom: 1px solid var(--adv-fio-azul); }
+.regras-tabela td { display: block; text-align: left; vertical-align: top; }
+.regras-tabela td:first-child { font-size: var(--t-texto); font-weight: 600; line-height: 1.4; }
+.regras-tabela td + td { margin-top: 4px; font-size: var(--t-rotulo); color: var(--adv-amarelo); }
+
+.regras-fecho { margin-top: 28px; max-width: 60ch; text-wrap: pretty; }
+.regras-fecho a { color: var(--adv-amarelo); display: inline-block; padding-block: 10px; margin-block: -6px; }
+
+/* ================= 7º BLOCO · COMO FUNCIONA ================= */
+.adv-passos { background: var(--adv-papel); }
+.passos-adv { list-style: none; margin-top: 32px; display: grid; gap: 0; border-top: 2px solid var(--adv-azul); }
+.passos-adv li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 12px;
+    align-content: start;
+    padding: 18px 0 20px;
+    border-bottom: 1px solid var(--adv-fio);
+}
+.passo-adv-numero {
+    grid-row: span 2;
+    font-family: var(--fonte-titulo);
+    font-stretch: 62.5%;
+    font-weight: 900;
+    font-size: 2.5rem;
+    line-height: .9;
+    color: var(--adv-vermelho);
+}
+.passos-adv p { margin-top: 6px; max-width: 52ch; text-wrap: pretty; }
+
+/* ================= 8º BLOCO · DÚVIDAS ================= */
+.adv-duvidas { background: var(--adv-creme); }
+.adv-duvidas .duvidas-lista { margin-top: 28px; border-top-color: var(--adv-azul); }
+.adv-duvidas details p { max-width: 65ch; }
+
+/* ================= FINAL · CONTATO ================= */
+.adv-contato { background: var(--adv-papel); }
+.contato-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.contato-carta .formulario { max-width: 620px; }
+.formulario .botao-escuro { background: var(--adv-azul); color: var(--adv-creme); }
+.form-distancia { margin: -6px 0 18px; font-size: var(--t-rotulo); font-weight: 600; line-height: 1.45; max-width: 48ch; }
+.modal-formulario .form-distancia { margin: -4px 0 12px; }
+.adv-contato .form-distancia { display: none; } /* no contato, o texto ao lado já diz; a frase fica na carta da janela */
+/* sem o selo colado à direita, a carta da janela fica centrada */
+.pagina-advocacia .modal-formulario { padding-right: 0; }
+/* sem o selo da onça nesta página, a linha do "Para:" vai até a borda */
+.adv-contato .envelope-para,
+.modal-formulario .envelope-para { padding-right: 0; }
+
+/* ================= WHATSAPP FLUTUANTE ================= */
+.whats-adv { padding-top: 6px; padding-bottom: 6px; }
+.whats-adv-rotulo { display: inline-flex; flex-direction: column; line-height: 1.05; }
+.whats-adv-rotulo small { font-size: .75rem; font-weight: 400; margin-top: 2px; }
+
+/* rodapé: só fios, sem carimbo */
+.pagina-advocacia .rodape-cidade { max-width: none; }
+
+/* ================= TABLET (768 px) ================= */
+@media (min-width: 768px) {
+    .adv-logo { height: 52px; }
+    .adv-apoio { font-size: var(--t-destaque); line-height: 1.4; }
+    .adv-fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .ficha-adv { grid-template-columns: 96px minmax(0, 1fr); padding: 20px; }
+    .ficha-adv-foto { width: 96px; height: 96px; }
+    .lista-situacoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+    .fazemos-grade { grid-template-columns: 7fr 5fr; gap: 48px; }
+    .regras-tabela thead { position: static; width: auto; height: auto; clip-path: none; }
+    .regras-tabela th {
+        padding: 12px 0;
+        text-align: left;
+        font-size: var(--t-rotulo);
+        font-weight: 600;
+        color: var(--adv-amarelo);
+        border-bottom: 1px solid var(--adv-fio-azul);
+    }
+    .regras-tabela tr { display: table-row; padding: 0; }
+    .regras-tabela td { display: table-cell; padding: 16px 0; border-bottom: 1px solid var(--adv-fio-azul); }
+    .regras-tabela td:first-child { padding-right: 32px; width: 62%; }
+    .regras-tabela td + td { margin-top: 0; font-size: var(--t-texto); }
+    .passos-adv { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+    .anexo > .adv-texto { font-size: var(--t-destaque); line-height: 1.4; }
+    .aparelhos-grandes { padding-right: 14%; }
+    .anexo { --furo: 8px; padding: calc(var(--furo) * 2 + 36px) calc(var(--furo) * 2 + 32px); }
+}
+
+/* ================= PC (1000 px ou mais) ================= */
+@media (min-width: 1000px) {
+    .adv-abertura-grade { grid-template-columns: minmax(0, 540px) minmax(0, 1fr); gap: 40px; align-items: center; padding-bottom: 72px; }
+    .adv-abertura-figura { padding-bottom: 0; margin-right: clamp(-230px, (var(--largura) - 100vw) / 2.25, 0px); } /* o site da advogada passa da coluna, para aparecer grande */
+    .resultados-grade { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; align-items: start; }
+    .grafico-svg { max-width: 640px; }
+    .aparelhos-grandes { padding-right: 18%; padding-bottom: 6%; }
+    .aparelhos-grandes .tela-celular { width: 25%; }
+    .passos-adv { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 28px; }
+    .passos-adv li { grid-template-columns: minmax(0, 1fr); align-content: start; border-bottom: 0; padding-top: 20px; }
+    .passo-adv-numero { grid-row: auto; margin-bottom: 12px; }
+    .contato-grade { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ficha-adv { transition: none; }
+    .ficha-adv .ver-mais:active { transform: none; }
+}

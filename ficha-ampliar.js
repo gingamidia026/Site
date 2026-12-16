@@ -10,7 +10,17 @@
     var modalFechar = document.getElementById('modalFechar');
     if (!modal || !modalConteudo || !modalFechar) return;
 
+    // Guarda a ficha aberta para devolver o foco do teclado ao "Ver mais" dela quando a janela fecha
+    var fichaAberta = null;
+    modal.addEventListener('close', function () {
+        var botao = fichaAberta && fichaAberta.querySelector('.ver-mais');
+        fichaAberta = null;
+        // depois do landing-formulario.js, que devolve o foco ao último link do WhatsApp
+        if (botao) setTimeout(function () { botao.focus({ preventScroll: true }); }, 0);
+    });
+
     var abrirFicha = function (ficha) {
+        fichaAberta = ficha;
         var copia = ficha.cloneNode(true);
         copia.querySelectorAll('[hidden]').forEach(function (el) { el.removeAttribute('hidden'); });
         copia.querySelectorAll('.ver-mais').forEach(function (el) { el.remove(); });

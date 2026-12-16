@@ -32,7 +32,7 @@
       foto('post-na-financie.webp', 'Financie com as melhores condições', 'Publicação da Nova América Veículos sobre financiamento do Nissan Kicks')
     ],
     ginga: [
-      video('video-ginga-anuncio-whatsapp.mp4?v=20261215', 'Do anúncio ao WhatsApp', 'Vídeo da Ginga Mídia que mostra em quatro passos como o anúncio leva o cliente ao WhatsApp')
+      video('video-ginga-anuncio-whatsapp.mp4?v=20261216', 'Do anúncio ao WhatsApp', 'Vídeo da Ginga Mídia que mostra em quatro passos como o anúncio leva o cliente ao WhatsApp')
     ],
     catalogo: [
       foto('catalogo-na-kicks.webp', 'Nissan Kicks', 'Capa do catálogo de WhatsApp da Nova América Veículos: Nissan Kicks'),
