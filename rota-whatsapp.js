@@ -1,4 +1,4 @@
-// Rota do WhatsApp e eventos de conversão do site da Ginga Mídia (início, /odonto/, /estetica/, /saude/, /alimentacao/ e /advocacia/).
+// Rota do WhatsApp e eventos de conversão do site da Ginga Mídia (início, /odonto/, /estetica/, /saude/, /alimentacao/, /advocacia/ e /academias/).
 // Pedido de Dominique Oliveira em 08/12/2026. Método e motivos: skill trafego-pago, references/rota-whatsapp.md.
 //
 // O que faz:
@@ -171,11 +171,16 @@
         // advocacia-equipe-dominique e, no formulário do fim da página, advocacia-formulario).
         // Se um botão novo entrar sem data-botao, o nome que sair abaixo ganha o prefixo "advocacia-",
         // para nunca se misturar com os botões das outras páginas. Os códigos das outras páginas não mudam.
-        var PREFIXO_ADVOCACIA = 'advocacia-';
-        var naAdvocacia = function () { return /^\/advocacia(?:\/|$)/.test(caminhoDaPagina()); };
+        // Página de academias (19/12/2026): mesma regra, com o prefixo "academias-" (academias-abertura, academias-setor,
+        // academias-diagnostico, academias-flutuante, academias-equipe-ana, academias-equipe-dominique, academias-formulario).
+        var prefixoDaPagina = function () {
+            var achado = /^\/(advocacia|academias)(?:\/|$)/.exec(caminhoDaPagina());
+            return achado ? achado[1] + '-' : '';
+        };
         var comPrefixoDaPagina = function (nome) {
-            if (!naAdvocacia() || nome.indexOf(PREFIXO_ADVOCACIA) === 0) return nome;
-            return slug(PREFIXO_ADVOCACIA + nome) || 'advocacia';
+            var prefixo = prefixoDaPagina();
+            if (!prefixo || nome.indexOf(prefixo) === 0) return nome;
+            return slug(prefixo + nome) || prefixo.slice(0, -1);
         };
 
         var nomeDoBotao = function (link) {
@@ -221,6 +226,8 @@
             if (/^\/alimentacao\/fotos\/?$/.test(p)) return 'alimentacao-fotos';
             // /advocacia/ (16/12/2026)
             if (/^\/advocacia\/?$/.test(p)) return 'advocacia';
+            // /academias/ (19/12/2026)
+            if (/^\/academias\/?$/.test(p)) return 'academias';
             return 'inicio';
         };
 
@@ -233,7 +240,7 @@
 
         // opcoes: url (o link wa.me montado pelo formulário), botao (vazio na carta: vale o botão que a abriu), codigo (data-codigo)
         var enviarFormulario = function (opcoes) {
-            var botao = comPrefixoDaPagina(opcoes.botao || ultimoBotao || 'carta'); // fora de /advocacia/ o nome não muda
+            var botao = comPrefixoDaPagina(opcoes.botao || ultimoBotao || 'carta'); // fora de /advocacia/ e /academias/ o nome não muda
             // o WhatsApp abre primeiro, dentro do toque da pessoa (o navegador não bloqueia)
             window.open(destinoDoWhatsapp(opcoes.url, botao), '_blank', 'noopener');
 

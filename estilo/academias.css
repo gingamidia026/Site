@@ -1,0 +1,54 @@
+/* Página de academias (/academias/) · Ginga Mídia (19/12/2026)
+   Carregado depois de advocacia.css (mesma direção: azul escuro, papel e creme, amarelo só sobre o azul,
+   botão vermelho, fios finos no lugar de cartões). Aqui ficam só as peças que a advocacia não tem:
+   o caminho do aluno novo na abertura e os números do setor. Celular primeiro. */
+
+/* abertura: o caminho do aluno novo (lista com fios sobre o azul, sem imagem de academia) */
+.caminho { max-width: 460px; }
+.caminho-titulo {
+    max-width: none;
+    padding-bottom: 12px;
+    font-size: var(--t-rotulo);
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--adv-amarelo);
+    border-bottom: 2px solid var(--adv-amarelo);
+}
+.caminho-lista { list-style: none; }
+.caminho-lista li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 12px;
+    align-content: start;
+    padding: 14px 0 16px;
+    border-bottom: 1px solid var(--adv-fio-azul);
+    line-height: 1.4;
+}
+.caminho-lista strong { font-size: var(--t-destaque); font-weight: 700; line-height: 1.2; }
+.caminho-lista li > span:last-child { grid-column: 2; margin-top: 2px; text-wrap: pretty; }
+.caminho-numero {
+    grid-row: span 2;
+    font-family: var(--fonte-titulo);
+    font-stretch: 62.5%;
+    font-weight: 900;
+    font-size: 2.5rem;
+    line-height: .9;
+    color: var(--adv-amarelo);
+}
+
+/* 3º bloco: três números do setor, com a fonte logo acima */
+.numeros-setor { margin-top: 28px; }
+.adv-setor .como-ler a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+.adv-setor .adv-chamada { margin-top: 8px; }
+
+/* bloco do diagnóstico: o botão fica no fim do bloco, sobre o azul */
+.adv-diagnostico .adv-chamada .botao { border-color: var(--adv-vermelho); }
+
+@media (min-width: 768px) {
+    .numeros-setor { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+    .numeros-setor li { border-bottom: 0; border-top: 0; }
+}
+@media (min-width: 1000px) {
+    .adv-abertura-figura { margin-right: 0; }
+    .caminho { margin-left: auto; }
+}
