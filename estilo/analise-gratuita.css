@@ -37,3 +37,34 @@
 
 .hero-centro .analise-oferta { margin-top: 16px; padding-top: 12px; }
 .hero-centro .analise-oferta .botao { margin-top: 10px; min-height: 48px; }
+
+/* Destaque do primeiro bloco do início (20/12/2026): a análise gratuita é o título, o apoio e o botão mais forte da tela. */
+.hero-centro .hero-analise {
+    margin-top: clamp(14px, 2.4vh, 28px);
+    font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem);
+    max-width: 13em;
+}
+.hero-centro .hero-sub { margin-top: clamp(10px, 1.8vh, 20px); max-width: 30em; }
+.hero-centro .botao-analise {
+    margin-top: clamp(14px, 2.4vh, 26px);
+    min-height: 60px; padding: 14px 34px; width: min(100%, 26rem);
+    font-size: 1.25rem; font-weight: 800; border-width: 3px;
+    box-shadow: 4px 4px 0 var(--cor-texto);
+}
+.hero-centro .botao-analise:active { box-shadow: 1px 1px 0 var(--cor-texto); transform: translate(2px, 2px); }
+.hero-centro .hero-marca {
+    margin: clamp(12px, 2vh, 22px) auto 0; max-width: 34em;
+    font-size: var(--t-rotulo); line-height: 1.4;
+}
+@media (min-width: 768px) {
+    .hero-centro .botao-analise { width: auto; min-width: 22rem; font-size: 1.375rem; }
+    .hero { padding-top: clamp(28px, 4vh, 48px); }
+    .hero-centro .logo img { height: 72px; }
+    .hero-centro .divisoria { height: 56px; }
+}
+@media (max-width: 767px) {
+    .hero { padding-top: 28px; }
+    .hero-centro .logo img { height: 44px; }
+    .hero-centro .divisoria { height: 40px; }
+    .hero-centro .logo-lista { font-size: .8125rem; }
+}
