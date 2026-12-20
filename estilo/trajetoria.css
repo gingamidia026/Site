@@ -1,0 +1,56 @@
+/* Serviços completos e trajetória do cliente novo (20/12/2026). Usa só os tokens de principal.css e cores.css. */
+
+/* ---------- SERVIÇOS (campo amarelo): o destaque é o tamanho do título de cada grupo ---------- */
+.servico-grupos { display: grid; gap: clamp(36px, 5vw, 64px); }
+.servico-grupo { border-top: 3px solid var(--sobre-campo-amarelo); padding-top: 16px; }
+.servico-grupo-titulo {
+    font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
+    font-stretch: 62.5%; font-weight: 900; line-height: .98; margin: 0 0 18px;
+    text-wrap: balance;
+}
+.servico-lista { margin: 0; }
+.servico-lista > div { padding: 14px 0; border-top: 1px solid rgba(29, 35, 59, .35); }
+.servico-lista > div:first-child { border-top: 0; padding-top: 0; }
+.servico-lista dt { font-weight: 800; font-size: 1.25rem; line-height: 1.2; }
+.servico-lista dd { margin: 4px 0 0; max-width: 46em; line-height: 1.45; }
+.servico-caso { display: block; margin-top: 8px; font-weight: 700; font-size: .9375rem; line-height: 1.4; }
+
+/* ---------- TRAJETÓRIA (campo escuro): o destaque são os números grandes dos passos ---------- */
+.trajeto-fase { margin-top: clamp(28px, 4vw, 48px); }
+.trajeto-fase:first-of-type { margin-top: 0; }
+.trajeto-fase-titulo {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    font-stretch: 62.5%; font-weight: 900; line-height: 1;
+    color: var(--campo-amarelo); padding-bottom: 12px; border-bottom: 3px solid var(--campo-amarelo); margin: 0 0 8px;
+}
+.trajeto { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: clamp(32px, 5vw, 72px); }
+.trajeto-passo {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: start;
+    padding: 20px 0; border-top: 1px solid rgba(242, 232, 220, .3);
+}
+.trajeto-fase .trajeto-passo:first-child { border-top: 0; }
+.trajeto-rotulo { grid-column: 1; grid-row: 1; align-self: center; font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--sobre-campo-escuro); opacity: .85; }
+.trajeto-passo .passo-numero {
+    grid-column: 1; grid-row: 2; align-self: start;
+    font-size: clamp(4rem, 3rem + 4vw, 6.5rem); color: var(--campo-amarelo); line-height: .85; min-width: .55em;
+}
+.trajeto-passo h4 { grid-column: 2; grid-row: 1; align-self: center; font-size: 1.375rem; font-stretch: 75%; font-weight: 800; line-height: 1.1; margin: 0; }
+.trajeto-passo p { grid-column: 2; grid-row: 2; margin: 6px 0 0; line-height: 1.5; }
+
+@media (min-width: 900px) {
+    .servico-grupo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 72px); align-items: start; }
+    .servico-grupo-titulo { margin-bottom: 0; }
+    .trajeto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .trajeto-fase .trajeto-passo:nth-child(2) { border-top: 0; }
+}
+
+/* ---------- Fecho de cada bloco: botão da análise gratuita ---------- */
+.fecho-analise { margin-top: clamp(36px, 5vw, 64px); padding-top: 20px; border-top: 3px solid currentColor; max-width: 44rem; }
+.fecho-analise-texto { font-size: var(--t-destaque); line-height: 1.35; font-weight: 700; margin: 0 0 16px; }
+.botao-analise-fecho {
+    min-height: 56px; padding: 12px 30px; font-size: 1.25rem; font-weight: 800; cursor: pointer; font-family: inherit;
+    border: 3px solid var(--cor-texto); box-shadow: 4px 4px 0 var(--cor-texto); max-width: 100%;
+}
+.secao-azul .botao-analise-fecho { border-color: var(--sobre-campo-escuro); box-shadow: 4px 4px 0 var(--campo-amarelo); }
+.botao-analise-fecho:active { box-shadow: 1px 1px 0 var(--cor-texto); transform: translate(2px, 2px); }
+@media (max-width: 479px) { .botao-analise-fecho { width: 100%; } }
