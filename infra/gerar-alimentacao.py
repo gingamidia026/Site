@@ -30,7 +30,7 @@ MOLDE = RAIZ_SITE / 'infra' / 'molde-alimentacao.html'
 PORTFOLIO = RAIZ_SITE / 'infra' / 'molde-alimentacao-portfolio.html'
 SITEMAP = RAIZ_SITE / 'sitemap.xml'
 
-CAMPOS_TEXTO = ['seo_titulo', 'seo_descricao', 'og_descricao', 'h1', 'hero_apoio', 'hero_linha', 'botao_topo', 'codigo',
+CAMPOS_TEXTO = ['seo_titulo', 'seo_descricao', 'og_descricao', 'h1', 'oferta_de', 'hero_apoio', 'hero_linha', 'botao_topo', 'codigo',
                 'mensagem_whats', 'origem_form', 'placeholder_form', 'final_titulo', 'portfolio_texto', 'passos_titulo']
 FORMATO_CODIGO = re.compile(r'^[A-Za-z0-9-]{1,20}$')   # o mesmo de rota-whatsapp.js
 FORMATO_SLUG = re.compile(r'^[a-z0-9-]*$')

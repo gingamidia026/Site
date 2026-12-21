@@ -34,7 +34,7 @@
             '<form class="analise-form" novalidate>' +
             '<button class="analise-fechar" type="button" aria-label="Fechar">&times;</button>' +
             '<h2 id="analise-titulo" class="analise-titulo">Análise gratuita do seu Google e do seu Instagram</h2>' +
-            '<p class="analise-texto">Informe o nome da empresa, a cidade e o @ do Instagram. A Ginga analisa os perfis e envia a análise pelo WhatsApp, sem custo.</p>' +
+            '<p class="analise-texto">Informe o nome da empresa, a cidade e o @ do Instagram. A Ginga analisa os perfis e envia a análise pelo WhatsApp em até 24 horas, sem custo.</p>' +
             campo('analise-empresa', 'Nome da empresa', 'Nome como aparece no Google', 'autocomplete="organization"') +
             campo('analise-cidade', 'Cidade', 'Cidade onde atende', 'autocomplete="address-level2"') +
             campo('analise-insta', '@ do Instagram', '@seuperfil', 'autocapitalize="none" autocorrect="off" spellcheck="false"') +

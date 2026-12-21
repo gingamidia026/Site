@@ -1,15 +1,4 @@
 /* Oferta da análise gratuita no primeiro bloco e janela do formulário (20/12/2026). Usa só os tokens de cores.css e fontes.css. */
-.analise-oferta {
-    margin: 22px 0 0;
-    padding: 14px 0 0;
-    border-top: 2px solid currentColor;
-    max-width: 38rem;
-}
-.analise-oferta-titulo { font-weight: 800; font-size: 1.125rem; line-height: 1.25; margin: 0; }
-.analise-oferta-texto { font-size: 1rem; line-height: 1.45; margin: 6px 0 0; }
-.analise-oferta .botao { margin-top: 12px; display: inline-block; cursor: pointer; font-family: inherit; }
-.hero-centro .analise-oferta { margin-left: auto; margin-right: auto; text-align: center; border-top-color: rgba(29, 35, 59, .35); }
-
 .analise-janela {
     border: 0; padding: 0; border-radius: var(--raio, 8px);
     background: var(--cor-papel); color: var(--cor-texto);
@@ -34,9 +23,6 @@
     position: absolute; top: 6px; right: 8px; width: 40px; height: 40px;
     background: none; border: 0; font-size: 1.75rem; line-height: 1; color: var(--cor-texto); cursor: pointer;
 }
-
-.hero-centro .analise-oferta { margin-top: 16px; padding-top: 12px; }
-.hero-centro .analise-oferta .botao { margin-top: 10px; min-height: 48px; }
 
 /* Destaque do primeiro bloco do início (20/12/2026): a análise gratuita é o título, o apoio e o botão mais forte da tela. */
 .hero-centro .hero-analise {
@@ -67,4 +53,31 @@
     .hero-centro .logo img { height: 44px; }
     .hero-centro .divisoria { height: 40px; }
     .hero-centro .logo-lista { font-size: .8125rem; }
+}
+
+/* Destaque do primeiro bloco das páginas de nicho (20/12/2026): título da oferta no lugar do h1, apoio com o prazo e o botão mais forte.
+   O título antigo do nicho vira a linha pequena acima (.oferta-rotulo). */
+.oferta-rotulo { font-size: var(--t-rotulo); font-weight: 700; line-height: 1.35; max-width: 34em; margin: 0 0 8px; }
+.oferta-h1 { font-size: clamp(2.125rem, 1.25rem + 3.6vw, 4rem); line-height: 1; max-width: 14em; text-wrap: balance; }
+.hero .oferta-h1 { font-size: clamp(2.125rem, 1.25rem + 3.6vw, 4rem); max-width: 14em; }
+.oferta-h1 .tarja { color: var(--cor-acao); }
+.oferta-h1 .tarja > span { display: inline; }
+.adv-abertura .oferta-h1 .tarja { color: inherit; }
+.oferta-apoio { margin-top: 14px; max-width: 32em; font-size: var(--t-destaque); line-height: 1.35; text-wrap: pretty; }
+.adv-abertura .oferta-h1 { font-size: clamp(2.125rem, 1.4rem + 2.2vw, 3.125rem); max-width: 13em; }
+.adv-abertura .oferta-apoio { font-size: var(--t-texto); line-height: 1.45; max-width: 36em; }
+.hero .oferta-botao, .adv-abertura .oferta-botao {
+    margin-top: 20px; display: inline-block; cursor: pointer; font-family: inherit;
+    min-height: 60px; padding: 14px 34px; width: min(100%, 26rem);
+    font-size: 1.25rem; font-weight: 800; border-width: 3px; text-align: center;
+    box-shadow: 4px 4px 0 var(--cor-texto);
+}
+.adv-abertura .oferta-botao { box-shadow: 4px 4px 0 var(--adv-amarelo); }
+.hero .oferta-botao:active, .adv-abertura .oferta-botao:active { box-shadow: 1px 1px 0 currentColor; transform: translate(2px, 2px); }
+.hero .oferta-botao + .botao, .hero .oferta-botao ~ .hero-apoio { margin-top: 28px; }
+@media (min-width: 768px) {
+    .hero .oferta-botao, .adv-abertura .oferta-botao { width: auto; min-width: 22rem; font-size: 1.375rem; }
+}
+@media (min-width: 900px) {
+    .hero { padding-top: clamp(24px, 4vh, 48px); }
 }

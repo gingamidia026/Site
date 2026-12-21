@@ -32,7 +32,7 @@ MOLDE = RAIZ_SITE / 'infra' / 'molde-saude.html'
 SITEMAP = RAIZ_SITE / 'sitemap.xml'
 
 CAMPOS_TEXTO = [
-    'nome', 'codigo', 'seo_titulo', 'seo_descricao', 'og_descricao', 'h1', 'area_de', 'mensagem_whats',
+    'nome', 'codigo', 'seo_titulo', 'seo_descricao', 'og_descricao', 'h1', 'oferta_de', 'area_de', 'mensagem_whats',
     'origem_form', 'placeholder_form', 'dores_titulo', 'quem_faz_titulo', 'regras_titulo', 'regras_intro',
     'peca_chamada', 'peca_acao', 'peca_rodape', 'regras_fontes', 'agendados_rotulo', 'ajuste_exemplo',
     'frente_nova_titulo', 'frente_nova_publico', 'frente_nova_caso',
