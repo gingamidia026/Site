@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="../estilo/rodape.css">
     <link rel="stylesheet" href="../estilo/cookies.css?v=20261130b">
     <link rel="stylesheet" href="../estilo/advocacia.css?v=20261216c">
-    <link rel="stylesheet" href="../estilo/analise-gratuita.css?v=20261220d">
+    <link rel="stylesheet" href="../estilo/analise-gratuita.css?v=20261220e">
 
     <script type="application/ld+json">
     {
@@ -95,9 +95,21 @@
             <div class="adv-miolo adv-abertura-grade">
                 <div class="adv-abertura-texto">
                     <p class="oferta-rotulo">Site e anúncios para advogados e escritórios de advocacia</p>
-                    <h1 id="titulo-abertura" class="adv-h1 oferta-h1">Análise gratuita do perfil do seu escritório no Google e no Instagram</h1>
+                    <h1 id="titulo-abertura" class="adv-h1 oferta-h1">Análise <span class="tarja"><span>gratuita</span></span> do perfil do seu escritório no Google e no Instagram</h1>
                     <p class="oferta-apoio">Analisamos o perfil do escritório no Google e no Instagram, com informações públicas, e enviamos a análise pelo WhatsApp em até 24 horas, sem custo e sem compromisso.</p>
-                    <button type="button" class="botao botao-principal oferta-botao" data-analise data-botao="analise-gratuita" data-codigo="analise-advocacia">Quero a análise gratuita</button>
+                    <div class="analise-par">
+                    <form class="analise-form analise-inline" data-analise-form novalidate>
+                    <div class="analise-campo"><label for="analise-insta">@ do Instagram</label><input id="analise-insta" name="analise-insta" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="80" placeholder="@seuperfil"></div>
+                    <p class="form-aviso analise-aviso" role="alert"></p>
+                    <button class="botao botao-principal analise-enviar" type="submit" data-botao="analise-gratuita" data-codigo="analise-advocacia">Receber a análise pelo WhatsApp</button>
+                    <p class="analise-lgpd">Pedimos o nome da empresa e a cidade na conversa do WhatsApp.</p>
+                    </form>
+                    <aside class="analise-caso" aria-label="Caso de cliente">
+                    <p class="analise-caso-rotulo">Caso real</p>
+                    <p class="analise-caso-texto">Advogada previdenciária: de <strong>39 para 110</strong> cliques por semana, e o clique caiu de <strong>R$&nbsp;3,73 para R$&nbsp;0,88</strong>.</p>
+                    <p class="analise-caso-fonte">Verba de R$&nbsp;530,89, de 28/07 a 31/08/2025. Caso isolado, sem garantia de resultado igual.</p>
+                    </aside>
+                    </div>
                     <p class="adv-apoio">Marketing jurídico com site próprio, anúncios no Google e redes sociais. A Ginga confere cada texto com as regras de publicidade da OAB e você aprova tudo antes de publicar.</p>
                     <p class="adv-distancia">Atendemos à distância advogados de todo o Brasil. Por isso o número do WhatsApp pode ter DDD diferente do seu.</p>
                     <a class="botao zap" data-botao="advocacia-abertura" href="https://wa.me/5516996076565?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20de%20advocacia%20e%20quero%20uma%20proposta%20da%20Ginga%20para%20o%20meu%20escrit%C3%B3rio.%20%28c%C3%B3digo%20advocacia%29" target="_blank" rel="noopener">Pedir proposta pelo WhatsApp</a>
@@ -434,7 +446,7 @@
     <script defer src="../landing-formulario.js?v=20261208c"></script>
     <script defer src="../ficha-ampliar.js?v=20261216a"></script>
     <script defer src="../cookies.js?v=20261208b"></script>
-    <script defer src="../analise-gratuita.js?v=20261220d"></script>
+    <script defer src="../analise-gratuita.js?v=20261220e"></script>
     <script defer src="/coleta-ginga.js?v=20261130" data-cliente="ginga" data-consentimento="ginga" data-caixa="https://ginga-medicao-caixa.ginga-midia.workers.dev/coleta"></script>
 </body>
 </html>

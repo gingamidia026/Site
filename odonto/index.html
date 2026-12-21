@@ -41,7 +41,7 @@
     <link rel="stylesheet" href="estilo.css">
     <link rel="stylesheet" href="../estilo/rodape.css">
     <link rel="stylesheet" href="../estilo/cookies.css?v=20261130b">
-    <link rel="stylesheet" href="../estilo/analise-gratuita.css?v=20261220d">
+    <link rel="stylesheet" href="../estilo/analise-gratuita.css?v=20261220e">
 </head>
 <body>
 
@@ -60,7 +60,19 @@
             <p class="oferta-rotulo">Anúncios e vídeos para a sua clínica odontológica</p>
             <h1 id="titulo-hero" class="hero-titulo oferta-h1">Análise <span class="tarja"><span>gratuita</span></span> do Google e do Instagram da sua clínica odontológica</h1>
             <p class="oferta-apoio">Mostramos o que o perfil da sua clínica perde para os concorrentes da sua cidade e enviamos a análise pelo WhatsApp em até 24 horas.</p>
-            <button type="button" class="botao botao-principal oferta-botao" data-analise data-botao="analise-gratuita" data-codigo="analise-odonto">Quero a análise gratuita</button>
+            <div class="analise-par">
+            <form class="analise-form analise-inline" data-analise-form novalidate>
+            <div class="analise-campo"><label for="analise-insta">@ do Instagram</label><input id="analise-insta" name="analise-insta" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="80" placeholder="@seuperfil"></div>
+            <p class="form-aviso analise-aviso" role="alert"></p>
+            <button class="botao botao-principal analise-enviar" type="submit" data-botao="analise-gratuita" data-codigo="analise-odonto">Receber a análise pelo WhatsApp</button>
+            <p class="analise-lgpd">Pedimos o nome da empresa e a cidade na conversa do WhatsApp.</p>
+            </form>
+            <aside class="analise-caso" aria-label="Caso de cliente">
+            <p class="analise-caso-rotulo">Caso real</p>
+            <p class="analise-caso-texto">Advogada previdenciária: de <strong>39 para 110</strong> cliques por semana, e o clique caiu de <strong>R$&nbsp;3,73 para R$&nbsp;0,88</strong>.</p>
+            <p class="analise-caso-fonte">Verba de R$&nbsp;530,89, de 28/07 a 31/08/2025. Caso isolado, sem garantia de resultado igual.</p>
+            </aside>
+            </div>
             <p class="hero-apoio">A Ginga Mídia atende à distância clínicas odontológicas de todo o Brasil. Cuidamos dos anúncios no Google e no Instagram, editamos os vídeos que você enviar e mostramos cada peça para você aprovar antes de publicar. Toda semana, você recebe pelo WhatsApp um resumo de uma tela: quanto foi investido e quantas pessoas chamaram pelo anúncio.</p>
             <a class="botao zap" href="https://wa.me/5516996076565?text=Ol%C3%A1%21%20Tenho%20uma%20cl%C3%ADnica%20odontol%C3%B3gica%20e%20quero%20uma%20proposta%20da%20Ginga.%20%28c%C3%B3digo%20odonto%29" target="_blank" rel="noopener">Pedir proposta pelo WhatsApp</a>
             <p class="hero-linha">Você conta o que a clínica precisa e recebe a proposta por escrito, com o valor do serviço e a verba de anúncio separados. Pedir a proposta não custa nada. Se você gostar, aí sim a gente começa.</p>
@@ -440,7 +452,7 @@
     <script defer src="../ficha-midia.js?v=20261203b"></script>
     <script defer src="../ficha-ampliar.js?v=20261203a"></script>
     <script defer src="../cookies.js?v=20261208b"></script>
-    <script defer src="../analise-gratuita.js?v=20261220d"></script>
+    <script defer src="../analise-gratuita.js?v=20261220e"></script>
     <script defer src="/coleta-ginga.js?v=20261130" data-cliente="ginga" data-consentimento="ginga" data-caixa="https://ginga-medicao-caixa.ginga-midia.workers.dev/coleta"></script>
 </body>
 </html>
