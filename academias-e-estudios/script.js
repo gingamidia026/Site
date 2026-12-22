@@ -1,4 +1,4 @@
-// Página de academias (/academias/) · Ginga Mídia
+// Página de academias (/academias-e-estudios/) · Ginga Mídia
 // Troca o código da mensagem do WhatsApp pelo valor de ?origem= (ex.: ?origem=AN01), para a Ginga
 // reconhecer de qual anúncio veio a conversa. Só aceita letras, números e hífen, até 20 caracteres;
 // o valor nunca entra no HTML, só no endereço do link. Mesmo método do saude/script.js.
@@ -9,7 +9,7 @@
     var formatoValido = /^[A-Za-z0-9-]{1,20}$/;
 
     var codigoPadrao = document.body.getAttribute('data-codigo-padrao') || 'academias';
-    var texto = document.body.getAttribute('data-mensagem') || 'Olá! Vim pela página de academias e quero o diagnóstico gratuito da Ginga.';
+    var texto = document.body.getAttribute('data-mensagem') || 'Olá! Vim pela página de academias e estúdios e quero a análise gratuita e o vídeo de consultoria da Ginga.';
 
     var codigo = codigoPadrao;
     try {

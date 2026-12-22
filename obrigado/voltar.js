@@ -2,7 +2,7 @@
 // O valor do endereço nunca entra na página: só escolhe um destino de uma lista fixa.
 (function () {
     'use strict';
-    var destinos = { inicio: '/', odonto: '/odonto/', estetica: '/estetica/', saude: '/saude/', alimentacao: '/alimentacao/', 'alimentacao-fotos': '/alimentacao/fotos/', advocacia: '/advocacia/', academias: '/academias/' };
+    var destinos = { inicio: '/', odonto: '/odonto/', estetica: '/estetica/', saude: '/saude/', alimentacao: '/alimentacao/', 'alimentacao-fotos': '/alimentacao/fotos/', advocacia: '/advocacia/', academias: '/academias-e-estudios/' };
     var voltar = document.getElementById('voltar');
     if (!voltar) return;
     var de = new URLSearchParams(window.location.search).get('de');

@@ -1,4 +1,4 @@
-// Rota do WhatsApp e eventos de conversão do site da Ginga Mídia (início, /odonto/, /estetica/, /saude/, /alimentacao/, /advocacia/ e /academias/).
+// Rota do WhatsApp e eventos de conversão do site da Ginga Mídia (início, /odonto/, /estetica/, /saude/, /alimentacao/, /advocacia/ e /academias-e-estudios/).
 // Pedido de Dominique Oliveira em 08/12/2026. Método e motivos: skill trafego-pago, references/rota-whatsapp.md.
 //
 // O que faz:
@@ -174,8 +174,9 @@
         // Página de academias (19/12/2026): mesma regra, com o prefixo "academias-" (academias-abertura, academias-setor,
         // academias-diagnostico, academias-flutuante, academias-equipe-ana, academias-equipe-dominique, academias-formulario).
         var prefixoDaPagina = function () {
-            var achado = /^\/(advocacia|academias)(?:\/|$)/.exec(caminhoDaPagina());
-            return achado ? achado[1] + '-' : '';
+            var achado = /^\/(advocacia|academias-e-estudios|academias)(?:\/|$)/.exec(caminhoDaPagina());
+            // /academias-e-estudios/ (22/12/2026) mantém o prefixo "academias-", para os códigos de medição não mudarem
+            return achado ? (achado[1] === 'academias-e-estudios' ? 'academias' : achado[1]) + '-' : '';
         };
         var comPrefixoDaPagina = function (nome) {
             var prefixo = prefixoDaPagina();
@@ -227,7 +228,7 @@
             // /advocacia/ (16/12/2026)
             if (/^\/advocacia\/?$/.test(p)) return 'advocacia';
             // /academias/ (19/12/2026)
-            if (/^\/academias\/?$/.test(p)) return 'academias';
+            if (/^\/academias(-e-estudios)?\/?$/.test(p)) return 'academias';
             return 'inicio';
         };
 
